@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заявки в друзья - IT BOOK</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/friends.css">
+</head>
+<body>
+    <div class="circle"></div>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <header>
+        <a href="index.html" class="logo">IT BOOK</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="articles.html">Материалы</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="friends.html">Друзья</a></li>
+                <li>
+                    <a href="friend-requests.html" id="friendRequestsLink" class="active">Заявки <span id="friendRequestsBadge" class="badge" style="display:none;"></span></a>
+                </li>
+                <li><a href="profile.html">Профиль</a></li>
+                <li><a href="index.html" id="logoutBtn">Выйти</a></li>
+            </ul>
+            <div class="nav-line"></div>
+        </nav>
+    </header>
+
+    <div class="friends-container">
+        <div class="friends-header">
+            <div>
+                <h1>Заявки в друзья</h1>
+                <p class="friends-stat">Управляйте входящими и исходящими заявками</p>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="incoming">Входящие<span id="incomingCount" class="badge" style="display:none;"></span></button>
+            <button class="tab" data-tab="outgoing">Исходящие</button>
+        </div>
+
+        <div class="requests-section" id="incomingSection">
+            <div class="friends-list" id="incomingList"></div>
+            <div class="empty-state" id="incomingEmpty" style="display:none;">
+                Входящих заявок пока нет.
+            </div>
+        </div>
+
+        <div class="requests-section" id="outgoingSection" style="display:none;">
+            <div class="friends-list" id="outgoingList"></div>
+            <div class="empty-state" id="outgoingEmpty" style="display:none;">
+                Исходящих заявок пока нет.
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/friends-badge.js"></script>
+    <script src="js/friend-requests.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/scroll.js"></script>
+</body>
+</html>
+

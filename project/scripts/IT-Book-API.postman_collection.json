@@ -1,0 +1,33 @@
+{
+  "info": {
+    "name": "IT Book API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {"name": "Login", "request": {"method": "POST", "url": "{{baseUrl}}/api/auth/login", "body": {"mode": "raw", "raw": "{\"email\":\"student@itbook.com\",\"password\":\"student123\"}"}}},
+        {"name": "Register", "request": {"method": "POST", "url": "{{baseUrl}}/api/auth/register", "body": {"mode": "raw", "raw": "{\"email\":\"new@test.com\",\"password\":\"pass123\",\"fullName\":\"New User\"}"}}}
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        {"name": "Get All", "request": {"method": "GET", "url": "{{baseUrl}}/api/courses"}},
+        {"name": "Get By ID", "request": {"method": "GET", "url": "{{baseUrl}}/api/courses/1"}}
+      ]
+    },
+    {
+      "name": "Articles",
+      "item": [
+        {"name": "Get Approved", "request": {"method": "GET", "url": "{{baseUrl}}/api/articles/approved"}}
+      ]
+    },
+    {
+      "name": "Content Feed",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/content/feed"}
+    }
+  ],
+  "variable": [{"key": "baseUrl", "value": "http://localhost:8080"}]
+}

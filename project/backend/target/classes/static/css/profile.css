@@ -1,0 +1,244 @@
+.profile-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.profile-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+    padding-top: 30px;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    background: #03e9f4;
+    border-radius: 50%;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s;
+    margin-top: -60px;
+}
+
+.avatar:hover {
+    transform: scale(1.05);
+}
+
+.avatar-text {
+    font-size: 48px;
+    color: #fff;
+    font-weight: bold;
+}
+
+.change-avatar-btn {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    border: none;
+    color: #03e9f4;
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.avatar:hover .change-avatar-btn {
+    opacity: 1;
+}
+
+.user-name {
+    color: #fff;
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.user-status {
+    color: #03e9f4;
+    font-size: 14px;
+}
+
+.info-section {
+    margin-bottom: 40px;
+}
+
+.info-section h3 {
+    color: #fff;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #03e9f4;
+    padding-bottom: 10px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.info-item {
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.info-item label {
+    color: #03e9f4;
+    font-size: 14px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.info-item p {
+    color: #fff;
+    margin: 0;
+}
+
+.actions-section {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.change-password-btn {
+    padding: 12px 24px;
+    background: transparent;
+    border: 2px solid #03e9f4;
+    color: #03e9f4;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.change-password-btn:hover {
+    background: #03e9f4;
+    color: #fff;
+    box-shadow: 0 0 5px #03e9f4,
+                0 0 25px #03e9f4;
+}
+
+@media (max-width: 768px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+} 
+
+/* Friends preview in profile */
+.friends-summary {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(10px);
+}
+
+.friends-summary-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.friends-summary-title {
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.friends-summary-count {
+    color: rgba(196, 181, 253, 0.95);
+    font-weight: 800;
+}
+
+.friends-avatars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.friend-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.friend-mini:hover {
+    transform: translateY(-2px);
+    background: rgba(0, 0, 0, 0.22);
+    border-color: rgba(3, 233, 244, 0.35);
+}
+
+.friend-mini-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(3, 233, 244, 0.22);
+    border: 1px solid rgba(3, 233, 244, 0.45);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+}
+
+.friend-mini-name {
+    color: #fff;
+    font-weight: 600;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.friends-summary-actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.friends-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.friends-link:hover {
+    background: rgba(255, 255, 255, 0.10);
+    transform: translateY(-1px);
+}

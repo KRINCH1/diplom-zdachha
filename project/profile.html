@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - IT BOOK</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <div class="circle"></div>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <header>
+        <a href="index.html" class="logo">IT BOOK</a>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="articles.html">Материалы</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="profile.html" class="active">Профиль</a></li>
+                <li><a href="index.html" id="logoutBtn">Выйти</a></li>
+            </ul>
+    </header>
+
+    <div class="profile-container">
+        <div class="profile-box">
+            <div class="profile-header">
+                <div class="avatar">
+                    <span class="avatar-text" id="avatarText">У</span>
+                </div>
+                <h2 class="user-name" id="userName">Пользователь</h2>
+                <span class="user-status">Активный пользователь</span>
+            </div>
+
+            <div class="profile-content">
+                <div class="info-section">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Email</label>
+                            <p id="userEmail">—</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Имя</label>
+                            <p id="userFullName">—</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Роль</label>
+                            <p id="userRole">—</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions-section">
+                    <a href="articles.html" class="change-password-btn" style="text-decoration:none;display:inline-block;">Добавить материал</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        if (!isLoggedIn()) {
+            window.location.href = 'login.html';
+        } else {
+            const u = getCurrentUser();
+            document.getElementById('userName').textContent = u.fullName || 'Пользователь';
+            document.getElementById('userEmail').textContent = u.email || '—';
+            document.getElementById('userRole').textContent = u.role || 'Студент';
+            const initials = (u.fullName || 'У').split(' ').map(s=>s[0]).join('').toUpperCase().slice(0,2);
+            document.getElementById('avatarText').textContent = initials || 'У';
+        }
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            logout();
+            window.location.href = 'index.html';
+        });
+    </script>
+    <script src="js/navigation.js"></script>
+    <script src="js/scroll.js"></script>
+</body>
+</html> 

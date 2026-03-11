@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT BOOK - Главная страница</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        @media (max-width: 900px) {
+            #courseMenuLayout { grid-template-columns: 1fr !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="circle"></div>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    
+    <header>
+        <a href="index.html" class="logo">IT BOOK</a>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Главная</a></li>
+                <li><a href="articles.html">Материалы</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="login.html" id="navAuth">Войти</a></li>
+            </ul>
+            <div class="nav-line"></div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="particles"></div>
+        <div class="content">
+            <h2 id="text" class="glowing-text">IT BOOK</h2>
+            <p class="subtitle typing-effect">Ваш путь в мир информационных технологий</p>
+            <div class="features">
+                <div class="feature">
+                    <i class='bx bx-book-bookmark'></i>
+                    <span>Полезные гайды</span>
+                </div>
+                <div class="feature">
+                    <i class='bx bx-bulb'></i>
+                    <span>Практические советы</span>
+                </div>
+            </div>
+            <a href="#sec" class="explore-btn">Исследовать</a>
+        </div>
+        <div class="animated-bg">
+            <div class="cube"></div>
+            <div class="cube"></div>
+            <div class="cube"></div>
+            <div class="cube"></div>
+        </div>
+    </section>
+
+    <div class="animated-line">
+        <div class="line-content">
+            <span>Java для начинающих</span>
+            <span class="separator">|</span>
+            <span>Python в примерах</span>
+            <span class="separator">|</span>
+            <span>Основы DevOps</span>
+            <span class="separator">|</span>
+            <span>Web-разработка</span>
+            <span class="separator">|</span>
+            <span>Data Engineering</span>
+            <span class="separator">|</span>
+            <span>1C Программирование</span>
+        </div>
+    </div>
+
+    <div class="sec" id="sec">
+        <div class="code-background"></div>
+        <div class="typing-container">
+            <span class="static-text">Наши</span>
+            <span class="dynamic-text" data-words='["учебники", "материалы", "курсы", "книги"]'></span>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid">
+            <div class="loader" style="grid-column:1/-1;color:#a78bfa;padding:40px">Загрузка курсов...</div>
+        </div>
+    </div>
+
+    <!-- Course menu modal -->
+    <div class="it-modal" id="courseMenuModal" aria-hidden="true" role="dialog" aria-modal="true" style="position:fixed;inset:0;background:rgba(0,0,0,0.75);display:none;align-items:center;justify-content:center;padding:18px;z-index:2000;">
+        <div class="it-modal-card" style="width:100%;max-width:980px;background:linear-gradient(180deg, rgba(46,16,101,0.96), rgba(28,5,34,0.92));border:1px solid rgba(167,139,250,0.22);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,0.55);overflow:hidden;">
+            <div class="it-modal-top" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(167,139,250,0.16);">
+                <div>
+                    <h2 id="courseMenuTitle" style="color:#fff;font-size:1.15rem;margin:0;">Курс</h2>
+                    <div id="courseMenuSub" style="color:rgba(196,181,253,0.9);font-size:0.95rem;margin-top:6px;"></div>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <a id="courseMenuOpenPage" href="#" style="display:none;text-decoration:none;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:#fff;">Открыть страницей</a>
+                    <button id="courseMenuClose" type="button" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:#fff;border-radius:10px;padding:8px 10px;cursor:pointer;">
+                        <i class='bx bx-x' style="font-size:20px;"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="it-modal-body" style="padding:18px;max-height:78vh;overflow:auto;">
+                <div id="courseMenuLoading" style="color:#a78bfa;padding:18px 0;">Загрузка курса...</div>
+                <div id="courseMenuLayout" style="display:none;grid-template-columns:340px 1fr;gap:16px;align-items:start;">
+                    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(167,139,250,0.18);border-radius:14px;padding:12px;">
+                        <div style="color:#a78bfa;font-weight:700;margin-bottom:10px;">Разделы</div>
+                        <div id="courseMenuSections" style="display:flex;flex-direction:column;gap:10px;max-height:58vh;overflow:auto;padding-right:4px;"></div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(167,139,250,0.18);border-radius:14px;padding:14px;">
+                        <div id="courseMenuLessonTitle" style="color:#fff;font-weight:800;font-size:1.05rem;"></div>
+                        <div id="courseMenuLessonDesc" style="color:#a78bfa;font-size:0.92rem;margin-top:6px;"></div>
+                        <div id="courseMenuLessonContent" style="color:#e9e5ff;line-height:1.8;margin-top:12px;white-space:pre-wrap;max-height:58vh;overflow:auto;padding-right:4px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="user-articles" id="userArticles" style="display:none; padding: 40px 20px; max-width: 900px; margin: 0 auto;">
+        <h2 style="color: #a78bfa; margin-bottom: 20px;">Материалы от пользователей</h2>
+        <div id="articlesPreview"></div>
+        <a href="articles.html" style="color: #a78bfa; margin-top: 16px; display: inline-block;">Все материалы →</a>
+    </section>
+
+    <script src="js/api.js"></script>
+    <script>
+        const icons = { Java: 'bx-code-alt', Python: 'bx-code-curly', 'Data Engineering': 'bx-data', DevOps: 'bx-server', Web: 'bx-globe', '1C': 'bx-calculator' };
+        fetch('/api/courses').then(r => r.json()).then(courses => {
+            document.getElementById('coursesGrid').innerHTML = courses.filter(c => c.active).map(c =>
+                `<div class="course-card" role="button" tabindex="0" data-action="open-course" data-course-id="${c.id}">
+                    <div class="course-icon"><i class='bx ${icons[c.category] || 'bx-book'}'></i></div>
+                    <h3>${escapeHtml(c.title || '')}</h3>
+                    <p>${escapeHtml((c.description?.substring(0, 80) || ''))}...</p>
+                    <button type="button" class="course-btn" data-action="open-course" data-course-id="${c.id}">Открыть курс</button>
+                </div>`
+            ).join('');
+        }).catch(() => { document.getElementById('coursesGrid').innerHTML = '<p style="color:#ff6b6b;grid-column:1/-1">Ошибка загрузки</p>'; });
+        if (typeof isLoggedIn === 'function' && isLoggedIn()) {
+            const u = getCurrentUser();
+            const navAuth = document.getElementById('navAuth');
+            if (navAuth) { navAuth.textContent = u.fullName || 'Профиль'; navAuth.href = 'profile.html'; }
+        }
+        fetch('/api/articles/approved').then(r => r.json()).then(articles => {
+            if (articles.length > 0) {
+                document.getElementById('userArticles').style.display = 'block';
+                document.getElementById('articlesPreview').innerHTML = articles.slice(0, 3).map(a =>
+                    '<div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:16px;margin-bottom:12px;border-left:4px solid #7c3aed">' +
+                    '<strong style="color:#fff">' + a.title + '</strong><br><span style="color:#a78bfa;font-size:0.9rem">' + (a.category || '') + '</span></div>'
+                ).join('');
+            }
+        }).catch(() => {});
+
+        // Course menu modal logic
+        const courseMenuModal = document.getElementById('courseMenuModal');
+        const courseMenuClose = document.getElementById('courseMenuClose');
+        const courseMenuTitle = document.getElementById('courseMenuTitle');
+        const courseMenuSub = document.getElementById('courseMenuSub');
+        const courseMenuOpenPage = document.getElementById('courseMenuOpenPage');
+        const courseMenuLoading = document.getElementById('courseMenuLoading');
+        const courseMenuLayout = document.getElementById('courseMenuLayout');
+        const courseMenuSections = document.getElementById('courseMenuSections');
+        const courseMenuLessonTitle = document.getElementById('courseMenuLessonTitle');
+        const courseMenuLessonDesc = document.getElementById('courseMenuLessonDesc');
+        const courseMenuLessonContent = document.getElementById('courseMenuLessonContent');
+
+        function openCourseMenu() {
+            courseMenuModal.style.display = 'flex';
+            courseMenuModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCourseMenu() {
+            courseMenuModal.style.display = 'none';
+            courseMenuModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+        courseMenuClose.addEventListener('click', closeCourseMenu);
+        courseMenuModal.addEventListener('click', (e) => {
+            if (e.target === courseMenuModal) closeCourseMenu();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && courseMenuModal.getAttribute('aria-hidden') === 'false') closeCourseMenu();
+        });
+
+        function setActiveSectionBtn(btn) {
+            courseMenuSections.querySelectorAll('button').forEach(b => {
+                b.style.background = 'rgba(0,0,0,0.18)';
+                b.style.borderColor = 'rgba(167,139,250,0.18)';
+            });
+            btn.style.background = 'rgba(124,58,237,0.28)';
+            btn.style.borderColor = 'rgba(167,139,250,0.35)';
+        }
+
+        async function showCourseMenu(courseId) {
+            openCourseMenu();
+            courseMenuLoading.style.display = 'block';
+            courseMenuLayout.style.display = 'none';
+            courseMenuTitle.textContent = 'Курс';
+            courseMenuSub.textContent = '';
+            courseMenuOpenPage.style.display = 'none';
+            courseMenuSections.innerHTML = '';
+            courseMenuLessonTitle.textContent = '';
+            courseMenuLessonDesc.textContent = '';
+            courseMenuLessonContent.textContent = '';
+
+            try {
+                const [course, lessons] = await Promise.all([
+                    api.get('/api/courses/' + courseId),
+                    api.get('/api/lessons/course/' + courseId + '/ordered')
+                ]);
+
+                courseMenuTitle.textContent = course.title || 'Курс';
+                courseMenuSub.textContent = course.description || '';
+                courseMenuOpenPage.href = 'course.html?id=' + courseId;
+                courseMenuOpenPage.style.display = 'inline-flex';
+
+                if (!lessons || lessons.length === 0) {
+                    courseMenuLoading.textContent = 'Уроки добавляются…';
+                    return;
+                }
+
+                courseMenuLoading.style.display = 'none';
+                courseMenuLayout.style.display = 'grid';
+
+                lessons.forEach((l, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.style.textAlign = 'left';
+                    btn.style.cursor = 'pointer';
+                    btn.style.padding = '12px 12px';
+                    btn.style.borderRadius = '12px';
+                    btn.style.border = '1px solid rgba(167,139,250,0.18)';
+                    btn.style.background = 'rgba(0,0,0,0.18)';
+                    btn.style.color = '#fff';
+                    btn.style.display = 'flex';
+                    btn.style.alignItems = 'center';
+                    btn.style.justifyContent = 'space-between';
+                    btn.innerHTML = '<span style="display:flex;gap:10px;align-items:center;">' +
+                        '<i class="bx bx-right-arrow-alt" style="color:#a78bfa;"></i>' +
+                        '<span>' + escapeHtml(l.title || ('Раздел ' + (idx + 1))) + '</span>' +
+                    '</span>' +
+                    '<span style="color:rgba(196,181,253,0.85);font-size:0.85rem;">' + (idx + 1) + '</span>';
+
+                    btn.addEventListener('click', () => {
+                        setActiveSectionBtn(btn);
+                        courseMenuLessonTitle.textContent = l.title || '';
+                        courseMenuLessonDesc.textContent = l.description || '';
+                        courseMenuLessonContent.textContent = l.content || '';
+                    });
+                    courseMenuSections.appendChild(btn);
+
+                    if (idx === 0) {
+                        setActiveSectionBtn(btn);
+                        courseMenuLessonTitle.textContent = l.title || '';
+                        courseMenuLessonDesc.textContent = l.description || '';
+                        courseMenuLessonContent.textContent = l.content || '';
+                    }
+                });
+            } catch (e) {
+                courseMenuLoading.textContent = 'Не удалось загрузить курс. Проверь, что сервер запущен.';
+            }
+        }
+
+        const coursesGrid = document.getElementById('coursesGrid');
+        coursesGrid.addEventListener('click', (e) => {
+            const el = e.target.closest('[data-action="open-course"]');
+            if (!el) return;
+            const id = el.getAttribute('data-course-id');
+            if (!id) return;
+            showCourseMenu(id);
+        });
+        coursesGrid.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            const el = e.target.closest('[data-action="open-course"]');
+            if (!el) return;
+            e.preventDefault();
+            const id = el.getAttribute('data-course-id');
+            if (!id) return;
+            showCourseMenu(id);
+        });
+
+        function escapeHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    </script>
+    <script src="js/navigation.js"></script>
+    <script src="js/scroll.js"></script>
+    <script src="js/typing.js"></script>
+</body>
+</html>

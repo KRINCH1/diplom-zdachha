@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Материалы по программированию - IT BOOK</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        .articles-page { max-width: 980px; margin: 110px auto 50px; padding: 0 20px; position: relative; z-index: 2; }
+        .articles-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+        .articles-hero h1 { color: #fff; font-size: 2.1rem; letter-spacing: 0.2px; }
+        .articles-hero p { color: #c4b5fd; margin-top: 10px; line-height: 1.55; }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            border: none; border-radius: 10px; padding: 12px 18px;
+            cursor: pointer; font-weight: 650; color: #fff; text-decoration: none;
+            transition: transform 0.12s ease, opacity 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-primary { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+        .btn-primary:hover { transform: translateY(-1px); }
+        .btn-ghost { background: rgba(255,255,255,0.08); box-shadow: none; }
+        .btn-ghost:hover { background: rgba(255,255,255,0.14); }
+
+        .articles-layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        .panel {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(167,139,250,0.18);
+            border-radius: 14px;
+            backdrop-filter: blur(10px);
+            padding: 18px;
+        }
+        .panel-title { display:flex; align-items:center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+        .panel-title h2 { color: #a78bfa; font-size: 1.05rem; letter-spacing: 0.2px; }
+        .panel-sub { color: rgba(196,181,253,0.9); font-size: 0.95rem; margin-bottom: 10px; }
+
+        .article-list { display: grid; gap: 12px; }
+        .article-card {
+            background: rgba(0,0,0,0.18);
+            border: 1px solid rgba(167,139,250,0.18);
+            border-radius: 12px;
+            padding: 16px;
+            border-left: 4px solid #7c3aed;
+        }
+        .article-head { display:flex; align-items:flex-start; justify-content: space-between; gap: 12px; }
+        .article-card h3 { color: #fff; margin: 0; font-size: 1.1rem; line-height: 1.25; }
+        .article-meta { color: #a78bfa; font-size: 0.9rem; margin-top: 6px; }
+        .article-content { color: #c4b5fd; line-height: 1.65; margin-top: 10px; white-space: pre-wrap; }
+        .article-content[data-collapsed="true"] { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+        .badges { display:flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .badge { display:inline-flex; align-items:center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 0.85rem; }
+        .badge-cat { background: rgba(124,58,237,0.35); color: #efeaff; border: 1px solid rgba(167,139,250,0.25); }
+        .badge-status-ok { background: rgba(34,197,94,0.18); border: 1px solid rgba(34,197,94,0.35); color: #bbf7d0; }
+        .badge-status-wait { background: rgba(250,204,21,0.16); border: 1px solid rgba(250,204,21,0.35); color: #fde68a; }
+
+        .card-actions { display:flex; gap: 10px; margin-top: 12px; }
+        .link-btn { background: transparent; border: none; padding: 0; color: #c4b5fd; cursor: pointer; text-decoration: underline; }
+        .icon-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #fff;
+            border-radius: 10px; padding: 8px 10px; cursor: pointer; }
+        .icon-btn:hover { background: rgba(255,255,255,0.14); }
+
+        .empty-state { color: #a78bfa; text-align: center; padding: 26px 10px; }
+        .hint { color: rgba(196,181,253,0.85); font-size: 0.92rem; margin-top: 10px; }
+
+        /* Modal */
+        .it-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 2000; }
+        .it-modal[aria-hidden="false"] { display: flex; }
+        .it-modal-card {
+            width: 100%; max-width: 720px;
+            background: linear-gradient(180deg, rgba(46,16,101,0.95), rgba(28,5,34,0.92));
+            border: 1px solid rgba(167,139,250,0.22);
+            border-radius: 16px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+            overflow: hidden;
+        }
+        .it-modal-top {
+            display:flex; align-items:center; justify-content: space-between; gap: 12px;
+            padding: 16px 18px;
+            border-bottom: 1px solid rgba(167,139,250,0.16);
+        }
+        .it-modal-top h2 { color: #fff; font-size: 1.1rem; margin: 0; }
+        .it-modal-close { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color:#fff;
+            border-radius: 10px; padding: 8px 10px; cursor: pointer; }
+        .it-modal-close:hover { background: rgba(255,255,255,0.14); }
+        .it-modal-body { padding: 18px; max-height: 78vh; overflow: auto; }
+
+        .form-grid { display:grid; gap: 14px; }
+        .field label { display:block; color: #c4b5fd; margin-bottom: 6px; font-size: 0.95rem; }
+        .field input, .field select, .field textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(167,139,250,0.28);
+            background: rgba(0,0,0,0.22);
+            color: #fff;
+            outline: none;
+        }
+        .field textarea { min-height: 160px; resize: vertical; }
+        .form-actions { display:flex; justify-content:flex-end; gap: 12px; margin-top: 14px; }
+        .toast { position: fixed; right: 18px; bottom: 18px; background: rgba(17,24,39,0.92); color:#fff; padding: 12px 14px; border-radius: 12px;
+            border: 1px solid rgba(167,139,250,0.25); display:none; z-index: 3000; max-width: 340px; }
+        .toast.show { display:block; }
+        .toast .t-title { font-weight: 700; margin-bottom: 4px; }
+        .toast .t-sub { color: rgba(196,181,253,0.9); font-size: 0.92rem; }
+
+        @media (min-width: 900px) {
+            .articles-layout { grid-template-columns: 1fr 1fr; align-items: start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="circle"></div>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    <header>
+        <a href="index.html" class="logo">IT BOOK</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="articles.html" class="active">Материалы</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="login.html" id="authLink">Войти</a></li>
+                <li><a href="#" id="logoutLink" style="display:none;">Выйти</a></li>
+            </ul>
+            <div class="nav-line"></div>
+        </nav>
+    </header>
+
+    <main class="articles-page">
+        <div class="articles-hero">
+            <div>
+                <h1>Материалы по программированию</h1>
+                <p>Добавляй то, что важно лично тебе: заметки, советы, куски кода. После публикации запись сохраняется в базе и не пропадает.</p>
+                <div class="hint" id="loginHint" style="display:none;">
+                    Чтобы публиковать материалы, нужно войти в аккаунт.
+                </div>
+            </div>
+            <div>
+                <button class="btn btn-primary" id="openAddModalBtn" type="button" style="display:none;">
+                    <i class='bx bx-plus'></i> Добавить
+                </button>
+                <a class="btn btn-ghost" id="goLoginBtn" href="login.html" style="display:none;">
+                    <i class='bx bx-log-in'></i> Войти
+                </a>
+            </div>
+        </div>
+
+        <div class="articles-layout">
+            <section class="panel" id="myPanel" style="display:none;">
+                <div class="panel-title">
+                    <h2>Мои материалы</h2>
+                    <span class="panel-sub" id="myCount"></span>
+                </div>
+                <div class="panel-sub">Здесь видны все твои записи, включая те, что ещё не опубликованы.</div>
+                <div id="myArticles" class="article-list"></div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-title">
+                    <h2>Публичные материалы</h2>
+                    <span class="panel-sub" id="pubCount"></span>
+                </div>
+                <div class="panel-sub">Это материалы, которые уже доступны всем.</div>
+                <div id="publicArticles" class="article-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Add modal -->
+    <div class="it-modal" id="addModal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="it-modal-card" role="document">
+            <div class="it-modal-top">
+                <h2>Добавить материал</h2>
+                <button class="it-modal-close" type="button" id="closeAddModalBtn" aria-label="Закрыть">
+                    <i class='bx bx-x' style="font-size: 20px;"></i>
+                </button>
+            </div>
+            <div class="it-modal-body">
+                <form id="articleForm">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="articleTitle">Заголовок *</label>
+                            <input type="text" id="articleTitle" required placeholder="Например: Советы по изучению Java">
+                        </div>
+                        <div class="field">
+                            <label for="articleCategory">Категория *</label>
+                            <select id="articleCategory" required>
+                                <option value="Java">Java</option>
+                                <option value="Python">Python</option>
+                                <option value="Web">Web</option>
+                                <option value="DevOps">DevOps</option>
+                                <option value="Data Engineering">Data Engineering</option>
+                                <option value="1C">1C</option>
+                                <option value="Другое">Другое</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="articleContent">Содержание *</label>
+                            <textarea id="articleContent" required placeholder="Опиши мысли, советы, ссылки, примеры кода..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-ghost" id="cancelAddBtn">Отмена</button>
+                        <button type="submit" class="btn btn-primary" id="publishBtn">
+                            <i class='bx bx-send'></i> Опубликовать
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- View modal -->
+    <div class="it-modal" id="viewModal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="it-modal-card" role="document">
+            <div class="it-modal-top">
+                <h2 id="viewTitle">Материал</h2>
+                <button class="it-modal-close" type="button" id="closeViewModalBtn" aria-label="Закрыть">
+                    <i class='bx bx-x' style="font-size: 20px;"></i>
+                </button>
+            </div>
+            <div class="it-modal-body">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                    <div class="article-meta" id="viewMeta" style="margin:0;"></div>
+                    <div style="display:flex;gap:10px;">
+                        <button class="btn btn-ghost" type="button" id="viewDeleteBtn" style="display:none;">
+                            <i class='bx bx-trash'></i> Удалить
+                        </button>
+                        <button class="btn btn-primary" type="button" id="viewCloseBtn">
+                            <i class='bx bx-check'></i> Готово
+                        </button>
+                    </div>
+                </div>
+                <div class="badges" id="viewBadges" style="margin-top:12px;"></div>
+                <div class="article-content" id="viewContent" style="margin-top:14px;" data-collapsed="false"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <div class="t-title" id="toastTitle">Готово</div>
+        <div class="t-sub" id="toastSub"></div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        const authLink = document.getElementById('authLink');
+        const logoutLink = document.getElementById('logoutLink');
+        const myPanel = document.getElementById('myPanel');
+        const myArticlesEl = document.getElementById('myArticles');
+        const publicArticlesEl = document.getElementById('publicArticles');
+        const myCount = document.getElementById('myCount');
+        const pubCount = document.getElementById('pubCount');
+
+        const openAddModalBtn = document.getElementById('openAddModalBtn');
+        const goLoginBtn = document.getElementById('goLoginBtn');
+        const loginHint = document.getElementById('loginHint');
+
+        const addModal = document.getElementById('addModal');
+        const closeAddModalBtn = document.getElementById('closeAddModalBtn');
+        const cancelAddBtn = document.getElementById('cancelAddBtn');
+        const articleForm = document.getElementById('articleForm');
+        const publishBtn = document.getElementById('publishBtn');
+
+        const viewModal = document.getElementById('viewModal');
+        const closeViewModalBtn = document.getElementById('closeViewModalBtn');
+        const viewCloseBtn = document.getElementById('viewCloseBtn');
+        const viewTitle = document.getElementById('viewTitle');
+        const viewMeta = document.getElementById('viewMeta');
+        const viewBadges = document.getElementById('viewBadges');
+        const viewContent = document.getElementById('viewContent');
+        const viewDeleteBtn = document.getElementById('viewDeleteBtn');
+
+        const toast = document.getElementById('toast');
+        const toastTitle = document.getElementById('toastTitle');
+        const toastSub = document.getElementById('toastSub');
+
+        function showToast(title, sub) {
+            toastTitle.textContent = title || 'Готово';
+            toastSub.textContent = sub || '';
+            toast.classList.add('show');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        function openModal() {
+            addModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => document.getElementById('articleTitle')?.focus(), 0);
+        }
+        function closeModal() {
+            addModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        function openViewModal() {
+            viewModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeViewModal() {
+            viewModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        function updateAuthUI() {
+            if (isLoggedIn()) {
+                const user = getCurrentUser();
+                authLink.textContent = user.fullName || 'Профиль';
+                authLink.href = 'profile.html';
+                authLink.style.display = '';
+                logoutLink.style.display = '';
+                logoutLink.onclick = (e) => { e.preventDefault(); logout(); window.location.href = 'index.html'; };
+                openAddModalBtn.style.display = 'inline-flex';
+                goLoginBtn.style.display = 'none';
+                loginHint.style.display = 'none';
+                myPanel.style.display = 'block';
+            } else {
+                authLink.textContent = 'Войти';
+                authLink.href = 'login.html';
+                authLink.style.display = '';
+                logoutLink.style.display = 'none';
+                openAddModalBtn.style.display = 'none';
+                goLoginBtn.style.display = 'inline-flex';
+                loginHint.style.display = 'block';
+                myPanel.style.display = 'none';
+            }
+        }
+        updateAuthUI();
+
+        openAddModalBtn.addEventListener('click', () => openModal());
+        closeAddModalBtn.addEventListener('click', () => closeModal());
+        cancelAddBtn.addEventListener('click', () => closeModal());
+        addModal.addEventListener('click', (e) => {
+            if (e.target === addModal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && addModal.getAttribute('aria-hidden') === 'false') closeModal();
+        });
+
+        closeViewModalBtn.addEventListener('click', () => closeViewModal());
+        viewCloseBtn.addEventListener('click', () => closeViewModal());
+        viewModal.addEventListener('click', (e) => {
+            if (e.target === viewModal) closeViewModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && viewModal.getAttribute('aria-hidden') === 'false') closeViewModal();
+        });
+
+        articleForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const user = getCurrentUser();
+            if (!user.userId) { showToast('Нужно войти', 'Войдите в аккаунт, чтобы публиковать материалы.'); return; }
+            const article = {
+                title: document.getElementById('articleTitle').value.trim(),
+                category: document.getElementById('articleCategory').value,
+                content: document.getElementById('articleContent').value.trim()
+            };
+            try {
+                publishBtn.disabled = true;
+                publishBtn.style.opacity = '0.85';
+                await api.articles.create(article, user.userId);
+                articleForm.reset();
+                closeModal();
+                showToast('Опубликовано', 'Запись сохранена. Если она не публичная — она появится в “Мои материалы”.');
+                await refreshAll();
+            } catch (err) {
+                showToast('Ошибка', (err.data && err.data.error) || 'Не удалось опубликовать');
+            } finally {
+                publishBtn.disabled = false;
+                publishBtn.style.opacity = '';
+            }
+        };
+
+        const articleStore = new Map();
+
+        function renderArticleCard(a, opts) {
+            const authorName = escapeHtml(a.author?.fullName || 'Автор');
+            const title = escapeHtml(a.title);
+            const category = escapeHtml(a.category);
+            const createdAt = formatDate(a.createdAt);
+            const approved = !!a.approved;
+            const canDelete = !!opts?.canDelete;
+            const showStatus = !!opts?.showStatus;
+
+            const statusBadge = showStatus
+                ? (approved
+                    ? `<span class="badge badge-status-ok"><i class='bx bx-check-circle'></i> опубликовано</span>`
+                    : `<span class="badge badge-status-wait"><i class='bx bx-time-five'></i> на модерации</span>`)
+                : '';
+
+            return `
+                <div class="article-card" data-article-id="${a.id}">
+                    <div class="article-head">
+                        <div>
+                            <h3>${title}</h3>
+                            <div class="article-meta">${authorName}${createdAt ? ' • ' + createdAt : ''}</div>
+                        </div>
+                        ${canDelete ? `<button class="icon-btn" type="button" data-action="delete" title="Удалить"><i class='bx bx-trash'></i></button>` : ''}
+                    </div>
+                    <div class="article-content" data-collapsed="true">${escapeHtml(a.content || '')}</div>
+                    <div class="badges">
+                        <span class="badge badge-cat"><i class='bx bx-tag'></i> ${category || '—'}</span>
+                        ${statusBadge}
+                    </div>
+                    <div class="card-actions">
+                        <button class="link-btn" type="button" data-action="open">Показать полностью</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function bindCardInteractions(containerEl, opts) {
+            containerEl.addEventListener('click', async (e) => {
+                const btn = e.target.closest('button');
+                if (!btn) return;
+                const card = e.target.closest('.article-card');
+                if (!card) return;
+
+                const action = btn.getAttribute('data-action');
+                if (action === 'open') {
+                    const id = card.getAttribute('data-article-id');
+                    const a = articleStore.get(String(id));
+                    if (!a) return;
+
+                    const authorName = escapeHtml(a.author?.fullName || 'Автор');
+                    const createdAt = formatDate(a.createdAt);
+                    viewTitle.textContent = a.title || 'Материал';
+                    viewMeta.textContent = `${authorName}${createdAt ? ' • ' + createdAt : ''}`;
+
+                    const category = escapeHtml(a.category || '—');
+                    const approved = !!a.approved;
+                    const statusBadge = opts?.showStatus
+                        ? (approved
+                            ? `<span class="badge badge-status-ok"><i class='bx bx-check-circle'></i> опубликовано</span>`
+                            : `<span class="badge badge-status-wait"><i class='bx bx-time-five'></i> на модерации</span>`)
+                        : '';
+                    viewBadges.innerHTML = `
+                        <span class="badge badge-cat"><i class='bx bx-tag'></i> ${category}</span>
+                        ${statusBadge}
+                    `;
+                    viewContent.textContent = a.content || '';
+
+                    const canDelete = !!opts?.canDelete;
+                    viewDeleteBtn.style.display = canDelete ? 'inline-flex' : 'none';
+                    viewDeleteBtn.onclick = async () => {
+                        if (!confirm('Удалить эту запись?')) return;
+                        try {
+                            await api.articles.delete(a.id);
+                            showToast('Удалено', 'Запись удалена.');
+                            closeViewModal();
+                            await refreshAll();
+                        } catch (err) {
+                            showToast('Ошибка', (err.data && err.data.error) || 'Не удалось удалить');
+                        }
+                    };
+
+                    openViewModal();
+                }
+
+                if (action === 'delete' && opts?.onDelete) {
+                    opts.onDelete(card.getAttribute('data-article-id'));
+                }
+            });
+        }
+
+        async function loadPublic() {
+            try {
+                const articles = await api.articles.getApproved();
+                articles.forEach(a => articleStore.set(String(a.id), a));
+                pubCount.textContent = articles.length ? `${articles.length}` : '';
+                publicArticlesEl.innerHTML = articles.length
+                    ? articles.map(a => renderArticleCard(a, { showStatus: false, canDelete: false })).join('')
+                    : '<div class="empty-state">Пока нет публичных материалов.</div>';
+            } catch (err) {
+                publicArticlesEl.innerHTML = '<div class="empty-state">Не удалось загрузить материалы. Убедитесь, что сервер запущен.</div>';
+            }
+        }
+
+        async function loadMine() {
+            const user = getCurrentUser();
+            if (!user?.userId) return;
+            try {
+                const mine = await api.articles.getByAuthor(user.userId);
+                mine.forEach(a => articleStore.set(String(a.id), a));
+                myCount.textContent = mine.length ? `${mine.length}` : '';
+                myArticlesEl.innerHTML = mine.length
+                    ? mine.sort((a,b) => new Date(b.createdAt||0) - new Date(a.createdAt||0))
+                        .map(a => renderArticleCard(a, { showStatus: true, canDelete: true })).join('')
+                    : '<div class="empty-state">У тебя пока нет записей. Нажми “Добавить”.</div>';
+            } catch (err) {
+                myArticlesEl.innerHTML = '<div class="empty-state">Не удалось загрузить твои материалы.</div>';
+            }
+        }
+
+        async function refreshAll() {
+            await Promise.all([
+                loadPublic(),
+                (isLoggedIn() ? loadMine() : Promise.resolve())
+            ]);
+        }
+
+        bindCardInteractions(publicArticlesEl, { showStatus: false, canDelete: false });
+        bindCardInteractions(myArticlesEl, {
+            showStatus: true,
+            onDelete: async (id) => {
+                if (!id) return;
+                if (!confirm('Удалить эту запись?')) return;
+                try {
+                    await api.articles.delete(id);
+                    showToast('Удалено', 'Запись удалена.');
+                    await refreshAll();
+                } catch (err) {
+                    showToast('Ошибка', (err.data && err.data.error) || 'Не удалось удалить');
+                }
+            }
+        });
+
+        function escapeHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+        function formatDate(d) {
+            if (!d) return '';
+            const dt = new Date(d);
+            return dt.toLocaleDateString('ru-RU');
+        }
+        refreshAll();
+    </script>
+    <script src="js/navigation.js"></script>
+    <script src="js/scroll.js"></script>
+</body>
+</html>

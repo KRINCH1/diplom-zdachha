@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - IT BOOK</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <div class="circle"></div>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <header>
+        <a href="index.html" class="logo">IT BOOK</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="articles.html">Материалы</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="friends.html">Друзья</a></li>
+                <li>
+                    <a href="friend-requests.html" id="friendRequestsLink">Заявки <span id="friendRequestsBadge" class="badge" style="display:none;"></span></a>
+                </li>
+                <li><a href="profile.html" class="active">Профиль</a></li>
+                <li><a href="index.html" id="logoutBtn">Выйти</a></li>
+            </ul>
+            <div class="nav-line"></div>
+        </nav>
+    </header>
+
+    <div class="profile-container">
+        <div class="profile-box">
+            <div class="profile-header">
+                <div class="avatar">
+                    <span class="avatar-text" id="avatarText">У</span>
+                </div>
+                <h2 class="user-name" id="userName">Пользователь</h2>
+                <span class="user-status">Активный пользователь</span>
+            </div>
+
+            <div class="profile-content">
+                <div class="info-section">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Email</label>
+                            <p id="userEmail">—</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Имя</label>
+                            <p id="userFullName">—</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Роль</label>
+                            <p id="userRole">—</p>
+                        </div>
+                    </div>
+                    <div class="friends-summary">
+                        <div class="friends-summary-header">
+                            <div class="friends-summary-title">Друзья</div>
+                            <div class="friends-summary-count"><span id="profileFriendsCount">0</span></div>
+                        </div>
+                        <div class="friends-avatars" id="profileFriendsPreview"></div>
+                        <div class="friends-summary-actions">
+                            <a class="friends-link" href="friends.html">Все друзья</a>
+                            <a class="friends-link" href="friend-requests.html">Заявки</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions-section">
+                    <a href="articles.html" class="change-password-btn" style="text-decoration:none;display:inline-block;">Добавить материал</a>
+                    <a href="friends.html" class="change-password-btn" style="text-decoration:none;display:inline-block;margin-left:10px;">Мои друзья</a>
+                    <a href="friend-requests.html" class="change-password-btn" style="text-decoration:none;display:inline-block;margin-left:10px;">Заявки</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/friends-badge.js"></script>
+    <script>
+        if (!isLoggedIn()) {
+            window.location.href = 'login.html';
+        } else {
+            const u = getCurrentUser();
+            document.getElementById('userName').textContent = u.fullName || 'Пользователь';
+            document.getElementById('userEmail').textContent = u.email || '—';
+            document.getElementById('userRole').textContent = u.role || 'Студент';
+            const fullNameEl = document.getElementById('userFullName');
+            if (fullNameEl) fullNameEl.textContent = u.fullName || '—';
+            const initials = (u.fullName || 'У').split(' ').map(s=>s[0]).join('').toUpperCase().slice(0,2);
+            document.getElementById('avatarText').textContent = initials || 'У';
+
+            const userId = localStorage.getItem('userId');
+            if (userId) {
+                api.get(`/api/friends/${userId}`)
+                    .then(friends => {
+                        const list = Array.isArray(friends) ? friends : [];
+                        document.getElementById('profileFriendsCount').textContent = String(list.length);
+                        const previewEl = document.getElementById('profileFriendsPreview');
+                        previewEl.innerHTML = '';
+                        list.slice(0, 6).forEach(friend => {
+                            const mini = document.createElement('div');
+                            mini.className = 'friend-mini';
+                            mini.title = friend.fullName || friend.email || 'Пользователь';
+
+                            const avatar = document.createElement('div');
+                            avatar.className = 'friend-mini-avatar';
+                            const initials = (friend.fullName || friend.email || '?')
+                                .split(' ')
+                                .map(s => s[0])
+                                .join('')
+                                .toUpperCase()
+                                .slice(0, 2);
+                            avatar.textContent = initials || '?';
+
+                            const name = document.createElement('div');
+                            name.className = 'friend-mini-name';
+                            name.textContent = friend.fullName || friend.email || 'Пользователь';
+
+                            mini.appendChild(avatar);
+                            mini.appendChild(name);
+                            previewEl.appendChild(mini);
+                        });
+                    })
+                    .catch(() => {
+                        document.getElementById('profileFriendsCount').textContent = '0';
+                    });
+            }
+        }
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            logout();
+            window.location.href = 'index.html';
+        });
+    </script>
+    <script src="js/navigation.js"></script>
+    <script src="js/scroll.js"></script>
+</body>
+</html> 

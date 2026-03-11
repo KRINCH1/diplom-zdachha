@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - IT BOOK</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+    <div class="circle"></div>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <header>
+        <a href="index.html" class="logo">IT BOOK</a>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <li><a href="login.html">Войти</a></li>
+        </ul>
+    </header>
+
+    <div class="register-container">
+        <div class="register-box">
+            <h2>Регистрация</h2>
+            <form class="register-form" id="registerForm">
+                <div id="regError" class="error-msg" style="display:none;color:#ff6b6b;margin-bottom:10px;"></div>
+                <div class="input-group">
+                    <input type="text" id="fullName" name="fullName" required placeholder=" ">
+                    <label for="fullName">Имя и фамилия</label>
+                    <span class="highlight"></span>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="regEmail" name="email" required placeholder=" ">
+                    <label for="regEmail">Email</label>
+                    <span class="highlight"></span>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="phoneNumber" name="phoneNumber" placeholder=" ">
+                    <label for="phoneNumber">Телефон (необязательно)</label>
+                    <span class="highlight"></span>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="regPassword" name="password" required placeholder=" ">
+                    <label for="regPassword">Пароль</label>
+                    <span class="highlight"></span>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="confirmPassword" required placeholder=" ">
+                    <label for="confirmPassword">Подтвердите пароль</label>
+                    <span class="highlight"></span>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">Я согласен с условиями использования</label>
+                </div>
+
+                <button type="submit" class="register-btn" id="regBtn">Зарегистрироваться</button>
+                
+                <div class="login-link">
+                    Уже есть аккаунт? <a href="login.html">Войти</a>
+                </div>
+            </form>
+            <script src="js/api.js"></script>
+            <script>
+                document.getElementById('registerForm').addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const fullName = document.getElementById('fullName').value.trim();
+                    const email = document.getElementById('regEmail').value.trim();
+                    const phoneNumber = document.getElementById('phoneNumber').value.trim();
+                    const password = document.getElementById('regPassword').value;
+                    const confirm = document.getElementById('confirmPassword').value;
+                    const errEl = document.getElementById('regError');
+                    const btn = document.getElementById('regBtn');
+                    errEl.style.display = 'none';
+                    if (!fullName || !email || !password) { errEl.textContent = 'Заполните обязательные поля'; errEl.style.display = 'block'; return; }
+                    if (password !== confirm) { errEl.textContent = 'Пароли не совпадают'; errEl.style.display = 'block'; return; }
+                    if (password.length < 6) { errEl.textContent = 'Пароль не менее 6 символов'; errEl.style.display = 'block'; return; }
+                    btn.disabled = true;
+                    btn.textContent = 'Регистрация...';
+                    try {
+                        const res = await api.auth.register(email, password, fullName, phoneNumber || null);
+                        setAuth(res);
+                        window.location.href = 'index.html';
+                    } catch (err) {
+                        errEl.textContent = (err.data && err.data.error) || 'Ошибка регистрации';
+                        errEl.style.display = 'block';
+                    } finally {
+                        btn.disabled = false;
+                        btn.textContent = 'Зарегистрироваться';
+                    }
+                });
+            </script>
+        </div>
+    </div>
+</body>
+</html> 

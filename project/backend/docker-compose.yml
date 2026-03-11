@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  itbook:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:file:/app/data/itbookdb
+    volumes:
+      - itbook-data:/app/data
+
+volumes:
+  itbook-data:
