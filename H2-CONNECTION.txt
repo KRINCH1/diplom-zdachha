@@ -1,0 +1,10 @@
+=== Подключение к H2 Console ===
+
+1. Откройте в браузере: http://localhost:8080/h2-console
+
+2. Введите параметры:
+   - JDBC URL: jdbc:h2:file:D:/book5final-main/project/backend/data/itbookdb
+   - User Name: sa
+   - Password: password
+
+3. Нажмите Connect
