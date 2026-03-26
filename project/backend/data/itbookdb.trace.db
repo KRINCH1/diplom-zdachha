@@ -897,3 +897,36 @@ Wrong user name or password [28000-224]
 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:522)
 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
 	... 97 more
+2026-03-20 17:15:01.844584+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Таблица "COURSE_CHAPTERS" не найдена
+Table "COURSE_CHAPTERS" not found; SQL statement:
+select cc1_0.id,cc1_0.course_id,cc1_0.created_at,cc1_0.order_number,cc1_0.title from course_chapters cc1_0 where cc1_0.course_id=? and cc1_0.order_number=? [42102-224]
+2026-03-26 08:38:28.277213+03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Ошибка ввода/вывода: "java.nio.file.AccessDeniedException: D:\\kt4test\\itbook_backup.sql"
+IO Exception: "java.nio.file.AccessDeniedException: D:\\kt4test\\itbook_backup.sql"; SQL statement:
+SCRIPT  TO 'D:/kt4test/itbook_backup.sql' [90028-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convertIOException(DbException.java:452)
+	at org.h2.command.dml.ScriptBase.openOutput(ScriptBase.java:145)
+	at org.h2.command.dml.ScriptCommand.query(ScriptCommand.java:176)
+	at org.h2.command.CommandContainer.query(CommandContainer.java:252)
+	at org.h2.command.Command.executeQuery(Command.java:192)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:257)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.tools.Script.process(Script.java:135)
+	at org.h2.tools.Script.process(Script.java:116)
+	at org.h2.tools.Script.runTool(Script.java:99)
+	at org.h2.tools.Script.main(Script.java:44)
+Caused by: java.nio.file.AccessDeniedException: D:\kt4test\itbook_backup.sql
+	at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:89)
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+	at java.base/sun.nio.fs.WindowsFileSystemProvider.newByteChannel(WindowsFileSystemProvider.java:236)
+	at java.base/java.nio.file.spi.FileSystemProvider.newOutputStream(FileSystemProvider.java:484)
+	at java.base/java.nio.file.Files.newOutputStream(Files.java:228)
+	at org.h2.store.fs.disk.FilePathDisk.newOutputStream(FilePathDisk.java:411)
+	at org.h2.store.fs.FileUtils.newOutputStream(FileUtils.java:306)
+	at org.h2.command.dml.ScriptBase.openOutput(ScriptBase.java:143)
+	... 9 more

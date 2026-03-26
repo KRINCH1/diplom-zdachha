@@ -12,6 +12,7 @@ com\itbook\config\WebConfig.class
 com\itbook\service\FriendService.class
 com\itbook\controller\ContentController.class
 com\itbook\repository\LessonRepository.class
+com\itbook\config\JwtAuthenticationFilter.class
 com\itbook\dto\AuthResponse.class
 com\itbook\controller\ReviewController.class
 com\itbook\dto\CourseChapterDto.class
@@ -20,9 +21,12 @@ com\itbook\util\JwtUtil.class
 com\itbook\model\FriendRequestStatus.class
 com\itbook\ItBookApplication.class
 com\itbook\service\ContentService.class
+com\itbook\exception\GlobalExceptionHandler.class
 com\itbook\controller\CourseController.class
 com\itbook\controller\AuthController.class
+com\itbook\config\RestAccessDeniedHandler.class
 com\itbook\controller\LessonController.class
+com\itbook\config\RestAuthenticationEntryPoint.class
 com\itbook\repository\ReviewRepository.class
 com\itbook\config\SecurityConfig.class
 com\itbook\repository\FriendRepository.class

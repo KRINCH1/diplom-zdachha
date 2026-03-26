@@ -1,6 +1,7 @@
 .idea/
 .vscode/
 *.iml
+/.m2/
 
 project/backend/target/
 project/backend/data/*.mv.db

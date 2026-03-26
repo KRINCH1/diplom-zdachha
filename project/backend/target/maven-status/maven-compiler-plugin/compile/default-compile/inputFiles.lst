@@ -5,6 +5,7 @@ D:\book-diplom\project\backend\src\main\java\com\itbook\service\FriendService.ja
 D:\book-diplom\project\backend\src\main\java\com\itbook\dto\CourseChapterDto.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\controller\LessonController.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\controller\ReviewController.java
+D:\book-diplom\project\backend\src\main\java\com\itbook\config\JwtAuthenticationFilter.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\controller\CourseController.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\repository\CoursePageRepository.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\controller\ArticleController.java
@@ -12,6 +13,7 @@ D:\book-diplom\project\backend\src\main\java\com\itbook\repository\CourseChapter
 D:\book-diplom\project\backend\src\main\java\com\itbook\model\Course.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\model\FriendRequest.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\model\Friend.java
+D:\book-diplom\project\backend\src\main\java\com\itbook\exception\GlobalExceptionHandler.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\repository\ReviewRepository.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\controller\UserController.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\dto\RegisterRequest.java
@@ -23,6 +25,7 @@ D:\book-diplom\project\backend\src\main\java\com\itbook\controller\ContentContro
 D:\book-diplom\project\backend\src\main\java\com\itbook\controller\HomeController.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\service\ArticleService.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\service\UserService.java
+D:\book-diplom\project\backend\src\main\java\com\itbook\config\RestAuthenticationEntryPoint.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\model\CourseChapter.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\service\ContentService.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\model\UserRole.java
@@ -39,6 +42,7 @@ D:\book-diplom\project\backend\src\main\java\com\itbook\repository\LessonReposit
 D:\book-diplom\project\backend\src\main\java\com\itbook\config\WebConfig.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\repository\CourseRepository.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\dto\AuthResponse.java
+D:\book-diplom\project\backend\src\main\java\com\itbook\config\RestAccessDeniedHandler.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\service\CourseBookService.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\model\Review.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\controller\AuthController.java

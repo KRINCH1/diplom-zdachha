@@ -367,7 +367,7 @@
             try {
                 publishBtn.disabled = true;
                 publishBtn.style.opacity = '0.85';
-                await api.articles.create(article, user.userId);
+                await api.articles.create(article);
                 articleForm.reset();
                 closeModal();
                 showToast('Опубликовано', 'Запись сохранена. Если она не публичная — она появится в “Мои материалы”.');
