@@ -41,7 +41,7 @@ const api = {
         getApproved() { return api.get('/api/articles/approved'); },
         getByCategory(cat) { return api.get(`/api/articles/category/${encodeURIComponent(cat)}`); },
         getByAuthor(authorId) { return api.get(`/api/articles/author/${authorId}`); },
-        create(article, authorId) { return api.post(`/api/articles?authorId=${authorId}`, article); },
+        create(article) { return api.post('/api/articles', article); },
         update(id, article) { return api.put(`/api/articles/${id}`, article); },
         delete(id) { return api.delete(`/api/articles/${id}`); }
     }

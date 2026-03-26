@@ -1,0 +1,9 @@
+.idea/
+.vscode/
+*.iml
+
+project/backend/target/
+project/backend/data/*.mv.db
+project/backend/data/*.trace.db
+
+*.log

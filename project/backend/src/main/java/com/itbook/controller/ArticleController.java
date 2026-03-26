@@ -3,13 +3,15 @@ package com.itbook.controller;
 import com.itbook.model.Article;
 import com.itbook.model.User;
 import com.itbook.service.ArticleService;
-import com.itbook.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/articles")
@@ -18,9 +20,6 @@ public class ArticleController {
 
     @Autowired
     private ArticleService articleService;
-
-    @Autowired
-    private UserService userService;
 
     @GetMapping
     public ResponseEntity<List<Article>> getAllArticles() {
@@ -50,22 +49,20 @@ public class ArticleController {
     }
 
     @PostMapping
-    public ResponseEntity<?> createArticle(@RequestBody Article article, @RequestParam(required = false) Long authorId) {
-        if (authorId == null) {
-            return ResponseEntity.badRequest().body(Map.of("error", "authorId обязателен"));
-        }
-        User author = userService.getUserById(authorId).orElse(null);
-        if (author == null) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Пользователь не найден"));
-        }
-        Article saved = articleService.createArticle(article, author);
-        return ResponseEntity.ok(saved);
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<Article> createArticle(@Valid @RequestBody Article article,
+                                                 @AuthenticationPrincipal User currentUser) {
+        return ResponseEntity.ok(articleService.createArticle(article, currentUser));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Article> updateArticle(@PathVariable Long id, @RequestBody Article article) {
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<Article> updateArticle(@PathVariable Long id,
+                                                 @Valid @RequestBody Article article,
+                                                 @AuthenticationPrincipal User currentUser) {
         return articleService.getArticleById(id)
                 .map(existing -> {
+                    validateOwnershipOrPrivilegedRole(existing.getAuthor(), currentUser);
                     article.setId(id);
                     article.setAuthor(existing.getAuthor());
                     article.setCreatedAt(existing.getCreatedAt());
@@ -75,6 +72,7 @@ public class ArticleController {
     }
 
     @PutMapping("/{id}/approve")
+    @PreAuthorize("hasAnyRole('ADMIN','TEACHER')")
     public ResponseEntity<Article> approveArticle(@PathVariable Long id) {
         return articleService.getArticleById(id)
                 .map(article -> {
@@ -85,12 +83,27 @@ public class ArticleController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteArticle(@PathVariable Long id) {
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<Void> deleteArticle(@PathVariable Long id,
+                                              @AuthenticationPrincipal User currentUser) {
         return articleService.getArticleById(id)
                 .map(article -> {
+                    validateOwnershipOrPrivilegedRole(article.getAuthor(), currentUser);
                     articleService.deleteArticle(id);
                     return ResponseEntity.ok().<Void>build();
                 })
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    private void validateOwnershipOrPrivilegedRole(User owner, User currentUser) {
+        if (currentUser == null) {
+            throw new AccessDeniedException("Недостаточно прав");
+        }
+        boolean privileged = currentUser.getRole() != null &&
+                ("ADMIN".equals(currentUser.getRole().name()) || "TEACHER".equals(currentUser.getRole().name()));
+        boolean ownerMatch = owner != null && owner.getId() != null && owner.getId().equals(currentUser.getId());
+        if (!privileged && !ownerMatch) {
+            throw new AccessDeniedException("Можно изменять только свои материалы");
+        }
     }
 }

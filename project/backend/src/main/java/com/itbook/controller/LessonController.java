@@ -2,8 +2,10 @@ package com.itbook.controller;
 
 import com.itbook.model.Lesson;
 import com.itbook.service.LessonService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -44,12 +46,14 @@ public class LessonController {
     }
 
     @PostMapping
-    public ResponseEntity<Lesson> createLesson(@RequestBody Lesson lesson) {
+    @PreAuthorize("hasAnyRole('ADMIN','TEACHER')")
+    public ResponseEntity<Lesson> createLesson(@Valid @RequestBody Lesson lesson) {
         return ResponseEntity.ok(lessonService.saveLesson(lesson));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Lesson> updateLesson(@PathVariable Long id, @RequestBody Lesson lesson) {
+    @PreAuthorize("hasAnyRole('ADMIN','TEACHER')")
+    public ResponseEntity<Lesson> updateLesson(@PathVariable Long id, @Valid @RequestBody Lesson lesson) {
         return lessonService.getLessonById(id)
                 .map(existingLesson -> {
                     lesson.setId(id);
@@ -59,6 +63,7 @@ public class LessonController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','TEACHER')")
     public ResponseEntity<Void> deleteLesson(@PathVariable Long id) {
         return lessonService.getLessonById(id)
                 .map(lesson -> {

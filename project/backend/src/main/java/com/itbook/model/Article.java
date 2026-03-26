@@ -1,6 +1,8 @@
 package com.itbook.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 import java.time.LocalDateTime;
 
@@ -16,12 +18,16 @@ public class Article {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Заголовок обязателен")
     @Column(nullable = false)
     private String title;
 
+    @NotBlank(message = "Содержимое обязательно")
+    @Size(max = 10000, message = "Содержимое слишком большое")
     @Column(length = 10000, nullable = false)
     private String content;
 
+    @NotBlank(message = "Категория обязательна")
     @Column(nullable = false)
     private String category;
 

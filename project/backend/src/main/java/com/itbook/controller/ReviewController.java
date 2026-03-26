@@ -1,9 +1,14 @@
 package com.itbook.controller;
 
 import com.itbook.model.Review;
+import com.itbook.model.User;
 import com.itbook.service.ReviewService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -50,27 +55,49 @@ public class ReviewController {
     }
 
     @PostMapping
-    public ResponseEntity<Review> createReview(@RequestBody Review review) {
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<Review> createReview(@Valid @RequestBody Review review,
+                                               @AuthenticationPrincipal User currentUser) {
+        review.setUser(currentUser);
         return ResponseEntity.ok(reviewService.saveReview(review));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Review> updateReview(@PathVariable Long id, @RequestBody Review review) {
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<Review> updateReview(@PathVariable Long id,
+                                               @Valid @RequestBody Review review,
+                                               @AuthenticationPrincipal User currentUser) {
         return reviewService.getReviewById(id)
                 .map(existingReview -> {
+                    validateOwnershipOrPrivilegedRole(existingReview.getUser(), currentUser);
                     review.setId(id);
+                    review.setUser(existingReview.getUser());
                     return ResponseEntity.ok(reviewService.saveReview(review));
                 })
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteReview(@PathVariable Long id) {
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<Void> deleteReview(@PathVariable Long id,
+                                             @AuthenticationPrincipal User currentUser) {
         return reviewService.getReviewById(id)
                 .map(review -> {
+                    validateOwnershipOrPrivilegedRole(review.getUser(), currentUser);
                     reviewService.deleteReview(id);
                     return ResponseEntity.ok().<Void>build();
                 })
                 .orElse(ResponseEntity.notFound().build());
     }
-} 
+
+    private void validateOwnershipOrPrivilegedRole(User owner, User currentUser) {
+        if (currentUser == null) {
+            throw new AccessDeniedException("Недостаточно прав");
+        }
+        boolean privileged = currentUser.getRole() != null && "ADMIN".equals(currentUser.getRole().name());
+        boolean ownerMatch = owner != null && owner.getId() != null && owner.getId().equals(currentUser.getId());
+        if (!privileged && !ownerMatch) {
+            throw new AccessDeniedException("Можно изменять только свои отзывы");
+        }
+    }
+}
