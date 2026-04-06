@@ -3,17 +3,63 @@
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    padding: 20px;
+    padding: 120px 20px 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-container::before,
+.profile-container::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(16px);
+    pointer-events: none;
+}
+
+.profile-container::before {
+    width: 420px;
+    height: 420px;
+    top: 8%;
+    left: 6%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.18), transparent 70%);
+    animation: profileFloatOne 12s ease-in-out infinite alternate;
+}
+
+.profile-container::after {
+    width: 520px;
+    height: 520px;
+    right: -80px;
+    bottom: -60px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.2), transparent 72%);
+    animation: profileFloatTwo 15s ease-in-out infinite alternate;
 }
 
 .profile-box {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at top right, rgba(34, 211, 238, 0.12), transparent 24%),
+        radial-gradient(circle at bottom center, rgba(167, 139, 250, 0.16), transparent 30%),
+        linear-gradient(145deg, rgba(75, 35, 132, 0.95), rgba(55, 28, 108, 0.92));
+    backdrop-filter: blur(18px);
     padding: 40px;
-    border-radius: 20px;
+    border-radius: 28px;
     width: 100%;
-    max-width: 800px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    max-width: 860px;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    box-shadow: 0 35px 90px rgba(13, 8, 33, 0.45);
+}
+
+.profile-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.06) 28%, transparent 48%),
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.08), transparent 12%);
+    animation: profileShine 10s linear infinite;
+    pointer-events: none;
 }
 
 .profile-header {
@@ -26,7 +72,7 @@
 .avatar {
     width: 120px;
     height: 120px;
-    background: #03e9f4;
+    background: linear-gradient(135deg, #22d3ee, #06b6d4);
     border-radius: 50%;
     margin: 0 auto 40px;
     display: flex;
@@ -34,12 +80,14 @@
     justify-content: center;
     position: relative;
     cursor: pointer;
-    transition: transform 0.3s;
+    transition: transform 0.3s, box-shadow 0.3s;
     margin-top: -60px;
+    box-shadow: 0 16px 40px rgba(34, 211, 238, 0.35);
 }
 
 .avatar:hover {
-    transform: scale(1.05);
+    transform: scale(1.06) translateY(-2px);
+    box-shadow: 0 22px 44px rgba(34, 211, 238, 0.45);
 }
 
 .avatar-text {
@@ -68,13 +116,21 @@
 
 .user-name {
     color: #fff;
-    font-size: 24px;
+    font-size: 38px;
     margin: 10px 0;
+    letter-spacing: -0.03em;
 }
 
 .user-status {
-    color: #03e9f4;
-    font-size: 14px;
+    color: #22d3ee;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(34, 211, 238, 0.08);
+    border: 1px solid rgba(34, 211, 238, 0.2);
 }
 
 .info-section {
@@ -95,13 +151,21 @@
 }
 
 .info-item {
-    padding: 15px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 10px;
+    padding: 18px 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.info-item:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(34, 211, 238, 0.18);
 }
 
 .info-item label {
-    color: #03e9f4;
+    color: #22d3ee;
     font-size: 14px;
     margin-bottom: 5px;
     display: block;
@@ -110,6 +174,8 @@
 .info-item p {
     color: #fff;
     margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
 }
 
 .actions-section {
@@ -122,19 +188,20 @@
 
 .change-password-btn {
     padding: 12px 24px;
-    background: transparent;
-    border: 2px solid #03e9f4;
-    color: #03e9f4;
-    border-radius: 5px;
+    background: rgba(34, 211, 238, 0.08);
+    border: 1px solid rgba(34, 211, 238, 0.65);
+    color: #22d3ee;
+    border-radius: 12px;
     cursor: pointer;
     transition: all 0.3s;
+    box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.12);
 }
 
 .change-password-btn:hover {
-    background: #03e9f4;
+    background: #22d3ee;
     color: #fff;
-    box-shadow: 0 0 5px #03e9f4,
-                0 0 25px #03e9f4;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(34, 211, 238, 0.28);
 }
 
 @media (max-width: 768px) {
@@ -146,11 +213,12 @@
 /* Friends preview in profile */
 .friends-summary {
     margin-top: 18px;
-    padding: 16px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    backdrop-filter: blur(10px);
+    padding: 18px;
+    border-radius: 20px;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(167, 139, 250, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
 }
 
 .friends-summary-header {
@@ -165,11 +233,13 @@
     color: #fff;
     font-weight: 700;
     letter-spacing: 0.2px;
+    font-size: 15px;
 }
 
 .friends-summary-count {
-    color: rgba(196, 181, 253, 0.95);
+    color: rgba(221, 214, 254, 0.95);
     font-weight: 800;
+    font-size: 32px;
 }
 
 .friends-avatars {
@@ -184,8 +254,8 @@
     gap: 10px;
     padding: 10px 12px;
     border-radius: 999px;
-    background: rgba(0, 0, 0, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: rgba(10, 14, 30, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
@@ -199,8 +269,8 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: rgba(3, 233, 244, 0.22);
-    border: 1px solid rgba(3, 233, 244, 0.45);
+    background: rgba(34, 211, 238, 0.22);
+    border: 1px solid rgba(34, 211, 238, 0.45);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -230,7 +300,7 @@
     align-items: center;
     justify-content: center;
     padding: 10px 16px;
-    border-radius: 10px;
+    border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.16);
     background: rgba(255, 255, 255, 0.06);
     color: #fff;
@@ -239,6 +309,39 @@
 }
 
 .friends-link:hover {
-    background: rgba(255, 255, 255, 0.10);
+    background: rgba(34, 211, 238, 0.12);
     transform: translateY(-1px);
+}
+
+@keyframes profileFloatOne {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+        transform: translate3d(40px, 30px, 0) scale(1.08);
+    }
+}
+
+@keyframes profileFloatTwo {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+        transform: translate3d(-34px, -26px, 0) scale(1.1);
+    }
+}
+
+@keyframes profileShine {
+    0% {
+        transform: translateX(-30%) translateY(0);
+        opacity: 0.35;
+    }
+    50% {
+        transform: translateX(6%) translateY(1%);
+        opacity: 0.75;
+    }
+    100% {
+        transform: translateX(32%) translateY(0);
+        opacity: 0.35;
+    }
 }

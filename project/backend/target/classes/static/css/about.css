@@ -1,5 +1,4 @@
 body {
-    background: #2E1065;
     color: white;
     font-family: Arial, sans-serif;
 }
@@ -33,18 +32,20 @@ body {
 
 /* Общие стили для секций */
 .content-box, .feature-box, .stat-box, .value-box {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 10px;
-    padding: 20px;
+    background: linear-gradient(180deg, rgba(47, 16, 86, 0.72), rgba(24, 8, 44, 0.82));
+    border: 1px solid rgba(196, 181, 253, 0.16);
+    border-radius: 18px;
+    padding: 22px;
     margin: 15px 0;
-    backdrop-filter: blur(10px);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 16px 36px rgba(7, 2, 18, 0.18);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .content-box:hover, .feature-box:hover, .stat-box:hover, .value-box:hover {
     transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border-color: rgba(196, 181, 253, 0.26);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
 }
 
 /* Заголовки */

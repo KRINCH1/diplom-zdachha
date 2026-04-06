@@ -22,8 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             pageCounter.textContent = `Страница ${page} из ${total}`;
 
-            // try infer course id to link back (via pages list -> chapter->course not included)
-            // fallback to previous page: use history
             if (backToCourse) {
                 backToCourse.addEventListener('click', (e) => {
                     if (document.referrer && document.referrer.includes('course.html')) return;
@@ -69,10 +67,9 @@ function escapeHtml(s) {
         .replace(/"/g, '&quot;');
 }
 
-// Same mini rich-text formatter as in course.html: paragraphs + ```fences```.
 function formatRichText(input) {
     const raw = String(input || '');
-    if (!raw.trim()) return '<p>Материал добавляется…</p>';
+    if (!raw.trim()) return '<p>Материал добавляется...</p>';
 
     const parts = raw.split(/```/g);
     let html = '';
@@ -86,16 +83,16 @@ function formatRichText(input) {
             html += `<div class="code-block"><div class="code-top"><span class="lang">${escapeHtml(lang)}</span><span></span></div><pre><code>${escapeHtml(code)}</code></pre></div>`;
         } else {
             const safe = escapeHtml(chunk).replace(/\r\n/g, '\n');
-            const blocks = safe.split(/\n\s*\n/g).map(p => p.trim()).filter(Boolean);
-            html += blocks.map(block => renderTextBlock(block)).join('');
+            const blocks = safe.split(/\n\s*\n/g).map((p) => p.trim()).filter(Boolean);
+            html += blocks.map((block) => renderTextBlock(block)).join('');
         }
     }
-    return html || '<p>Материал добавляется…</p>';
+    return html || '<p>Материал добавляется...</p>';
 }
 
 function renderTextBlock(block) {
-    const lines = String(block || '').split('\n').map(l => l.trimEnd());
-    const nonEmpty = lines.filter(l => l.trim().length > 0);
+    const lines = String(block || '').split('\n').map((l) => l.trimEnd());
+    const nonEmpty = lines.filter((l) => l.trim().length > 0);
     if (nonEmpty.length === 0) return '';
 
     const first = nonEmpty[0].trim();
@@ -110,16 +107,16 @@ function renderTextBlock(block) {
         return `<h3>${escapeHtml(title)}</h3>` + (rest ? renderTextBlock(rest) : '');
     }
 
-    const isUl = nonEmpty.every(l => /^(-|\u2022)\s+/.test(l.trim()));
+    const isUl = nonEmpty.every((l) => /^(-|\u2022)\s+/.test(l.trim()));
     if (isUl) {
-        const items = nonEmpty.map(l => l.trim().replace(/^(-|\u2022)\s+/, '')).filter(Boolean);
-        return `<ul>${items.map(it => `<li>${escapeInline(it)}</li>`).join('')}</ul>`;
+        const items = nonEmpty.map((l) => l.trim().replace(/^(-|\u2022)\s+/, '')).filter(Boolean);
+        return `<ul>${items.map((it) => `<li>${escapeInline(it)}</li>`).join('')}</ul>`;
     }
 
-    const isOl = nonEmpty.every(l => /^\d+(\)|\.)\s+/.test(l.trim()));
+    const isOl = nonEmpty.every((l) => /^\d+(\)|\.)\s+/.test(l.trim()));
     if (isOl) {
-        const items = nonEmpty.map(l => l.trim().replace(/^\d+(\)|\.)\s+/, '')).filter(Boolean);
-        return `<ol>${items.map(it => `<li>${escapeInline(it)}</li>`).join('')}</ol>`;
+        const items = nonEmpty.map((l) => l.trim().replace(/^\d+(\)|\.)\s+/, '')).filter(Boolean);
+        return `<ol>${items.map((it) => `<li>${escapeInline(it)}</li>`).join('')}</ol>`;
     }
 
     return `<p>${escapeInline(nonEmpty.join('\n')).replace(/\n/g, '<br>')}</p>`;
@@ -144,4 +141,3 @@ function updateAuthUI() {
         // ignore
     }
 }
-

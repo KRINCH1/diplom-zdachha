@@ -17,6 +17,7 @@
 
     <header>
         <a href="index.html" class="logo">IT BOOK</a>
+        <nav>
             <ul>
                 <li><a href="index.html">Главная</a></li>
                 <li><a href="articles.html">Материалы</a></li>
@@ -25,6 +26,8 @@
                 <li><a href="profile.html" class="active">Профиль</a></li>
                 <li><a href="index.html" id="logoutBtn">Выйти</a></li>
             </ul>
+            <div class="nav-line"></div>
+        </nav>
     </header>
 
     <div class="profile-container">
@@ -71,7 +74,9 @@
             document.getElementById('userName').textContent = u.fullName || 'Пользователь';
             document.getElementById('userEmail').textContent = u.email || '—';
             document.getElementById('userRole').textContent = u.role || 'Студент';
-            const initials = (u.fullName || 'У').split(' ').map(s=>s[0]).join('').toUpperCase().slice(0,2);
+            const fullNameEl = document.getElementById('userFullName');
+            if (fullNameEl) fullNameEl.textContent = u.fullName || '—';
+            const initials = (u.fullName || 'У').split(' ').map(s => s[0]).join('').toUpperCase().slice(0, 2);
             document.getElementById('avatarText').textContent = initials || 'У';
         }
         document.getElementById('logoutBtn').addEventListener('click', function(e) {
@@ -83,4 +88,4 @@
     <script src="js/navigation.js"></script>
     <script src="js/scroll.js"></script>
 </body>
-</html> 
+</html>

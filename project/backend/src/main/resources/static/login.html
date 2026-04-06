@@ -3,11 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>Вход - IT BOOK</title>
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/login.css?v=2">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
 </head>
-<body>
+<body class="auth-page">
+    <div class="auth-backdrop"></div>
     <div class="circle"></div>
     <div class="floating-shapes">
         <div class="shape"></div>
@@ -29,40 +34,76 @@
         </nav>
     </header>
 
-    <div class="login-container">
-        <div class="login-box">
-            <h2>Вход в систему</h2>
-            <form class="login-form" id="loginForm">
-                <div id="loginError" class="error-msg" style="display:none;color:#ff6b6b;margin-bottom:10px;"></div>
-                <div class="input-group">
-                    <input type="email" id="email" name="email" required placeholder=" ">
-                    <label for="email">Email</label>
-                    <span class="highlight"></span>
+    <main class="auth-shell">
+        <section class="auth-scene">
+            <div class="auth-copy">
+                <h1>Вход в IT BOOK</h1>
+                <p>
+                    Возвращайтесь в свой кабинет, открывайте материалы, практикуйтесь в компиляторе
+                    и продолжайте обучение в единой фиолетовой атмосфере сайта.
+                </p>
+
+                <div class="auth-highlights">
+                    <article class="highlight-card">
+                        <i class="bx bx-book-open"></i>
+                        <div>
+                            <h3>Материалы и курсы</h3>
+                            <p>Быстрый доступ к разделам, учебникам и статьям.</p>
+                        </div>
+                    </article>
+
+                    <article class="highlight-card">
+                        <i class="bx bx-code-alt"></i>
+                        <div>
+                            <h3>Практика внутри сайта</h3>
+                            <p>Открывайте компилятор и закрепляйте темы сразу после теории.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="auth-panel">
+                <div class="panel-orb"></div>
+                <div class="panel-header">
+                    <span class="panel-badge">Авторизация</span>
+                    <h2>С возвращением</h2>
+                    <p>Введите данные аккаунта, чтобы продолжить обучение.</p>
                 </div>
 
-                <div class="input-group">
-                    <input type="password" id="password" name="password" required placeholder=" ">
-                    <label for="password">Пароль</label>
-                    <span class="highlight"></span>
-                </div>
+                <form class="auth-form" id="loginForm">
+                    <div id="loginError" class="error-msg" style="display:none;"></div>
 
-                <div class="options-group">
-                    <div class="remember-me">
-                        <input type="checkbox" id="remember">
-                        <label for="remember">Запомнить меня</label>
+                    <label class="field">
+                        <span class="field-label">Email</span>
+                        <input type="email" id="email" name="email" required placeholder="example@mail.com">
+                    </label>
+
+                    <label class="field">
+                        <span class="field-label">Пароль</span>
+                        <input type="password" id="password" name="password" required placeholder="Введите пароль">
+                    </label>
+
+                    <div class="auth-meta">
+                        <label class="check-row">
+                            <input type="checkbox" id="remember">
+                            <span>Запомнить меня</span>
+                        </label>
+                        <a href="#" class="auth-link">Забыли пароль?</a>
                     </div>
-                    <a href="#" class="forgot-password">Забыли пароль?</a>
-                </div>
 
-                <button type="submit" class="login-btn" id="loginBtn">Войти</button>
+                    <button type="submit" class="auth-btn" id="loginBtn">Войти</button>
 
-                <div class="register-link">
-                    <p>Нет аккаунта? <a href="register.html" class="register-btn-link">Зарегистрироваться</a></p>
-                </div>
-            </form>
-        </div>
-    </div>
-    <script src="js/api.js"></script>
+                    <div class="auth-switch">
+                        <span>Нет аккаунта?</span>
+                        <a href="register.html">Зарегистрироваться</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api.js?v=2"></script>
+    <script src="js/navigation.js?v=2"></script>
     <script>
         document.getElementById('loginForm').addEventListener('submit', async function(e) {
             e.preventDefault();

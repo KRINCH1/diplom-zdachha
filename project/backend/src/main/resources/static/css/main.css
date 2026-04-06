@@ -7,24 +7,63 @@
 
 body {
     min-height: 100vh;
-    background: #2E1065;
+    background:
+        radial-gradient(circle at 16% 18%, rgba(167, 139, 250, 0.18), transparent 24%),
+        radial-gradient(circle at 84% 16%, rgba(124, 58, 237, 0.2), transparent 22%),
+        radial-gradient(circle at 50% 72%, rgba(91, 33, 182, 0.16), transparent 28%),
+        linear-gradient(180deg, #2b0e57 0%, #2a0d52 42%, #19052e 100%);
     overflow-x: hidden;
     position: relative;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: auto;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 50%;
+    filter: blur(12px);
+    opacity: 0.55;
+}
+
+body::before {
+    width: 46vw;
+    height: 46vw;
+    min-width: 320px;
+    min-height: 320px;
+    top: -12vw;
+    left: -10vw;
+    background: radial-gradient(circle, rgba(196, 181, 253, 0.18), transparent 68%);
+    animation: pageGlowDrift 18s ease-in-out infinite alternate;
+}
+
+body::after {
+    width: 42vw;
+    height: 42vw;
+    min-width: 280px;
+    min-height: 280px;
+    right: -8vw;
+    bottom: -14vw;
+    background: radial-gradient(circle, rgba(109, 40, 217, 0.18), transparent 70%);
+    animation: pageGlowDriftReverse 22s ease-in-out infinite alternate;
 }
 
 /* Анимированный круг */
 .circle {
     position: absolute;
-    width: 300px;
-    height: 300px;
-    background: rgba(89, 46, 131, 0.5);
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.28), rgba(89, 46, 131, 0.06) 62%, transparent 75%);
     border-radius: 50%;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    animation: pulse 3s infinite;
+    animation: pulse 5.5s ease-in-out infinite;
     z-index: 1;
     pointer-events: none;
+    filter: blur(3px);
 }
 
 /* Плавающие фигуры */
@@ -39,12 +78,14 @@ body {
 
 .shape {
     position: absolute;
-    width: 50px;
-    height: 50px;
-    background: rgba(255, 255, 255, 0.1);
-    animation: float 15s linear infinite;
+    width: 56px;
+    height: 56px;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 30px rgba(167, 139, 250, 0.08);
+    animation: float 18s linear infinite;
     z-index: 1;
     pointer-events: none;
+    backdrop-filter: blur(3px);
 }
 
 .shape:nth-child(1) {
@@ -98,16 +139,34 @@ body {
 
 @keyframes pulse {
     0% {
-        transform: translate(-50%, -50%) scale(1);
-        opacity: 0.3;
+        transform: translate(-50%, -50%) scale(0.96);
+        opacity: 0.22;
     }
     50% {
-        transform: translate(-50%, -50%) scale(1.2);
-        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1.22);
+        opacity: 0.42;
     }
     100% {
-        transform: translate(-50%, -50%) scale(1);
-        opacity: 0.3;
+        transform: translate(-50%, -50%) scale(0.96);
+        opacity: 0.22;
+    }
+}
+
+@keyframes pageGlowDrift {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+        transform: translate3d(48px, 22px, 0) scale(1.08);
+    }
+}
+
+@keyframes pageGlowDriftReverse {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+        transform: translate3d(-38px, -26px, 0) scale(0.94);
     }
 }
 
@@ -1395,4 +1454,242 @@ main h1 {
 .login-box, .profile-box {
     position: relative;
     z-index: 10;
+}
+
+.site-ambient {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.site-ambient__gradient,
+.site-ambient__grid,
+.site-ambient__waves,
+.site-ambient__particles,
+.site-ambient__code,
+.site-ambient__figures {
+    position: absolute;
+    inset: 0;
+}
+
+.site-ambient__gradient {
+    background:
+        radial-gradient(circle at 12% 18%, rgba(167, 139, 250, 0.15), transparent 26%),
+        radial-gradient(circle at 88% 24%, rgba(124, 58, 237, 0.16), transparent 22%),
+        radial-gradient(circle at 48% 74%, rgba(91, 33, 182, 0.12), transparent 30%);
+    filter: blur(10px);
+    animation: ambientGradientShift 18s ease-in-out infinite alternate;
+}
+
+.site-ambient__grid {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.92), transparent 92%);
+    opacity: 0.35;
+}
+
+.site-ambient__waves::before,
+.site-ambient__waves::after {
+    content: "";
+    position: absolute;
+    inset: auto;
+    width: 62vw;
+    height: 62vw;
+    max-width: 760px;
+    max-height: 760px;
+    border-radius: 50%;
+    border: 1px solid rgba(196, 181, 253, 0.08);
+    box-shadow:
+        0 0 0 22px rgba(167, 139, 250, 0.025),
+        0 0 0 44px rgba(167, 139, 250, 0.018),
+        0 0 120px rgba(124, 58, 237, 0.08);
+    opacity: 0.48;
+}
+
+.site-ambient__waves::before {
+    top: -18vw;
+    right: -14vw;
+    animation: ambientOrbit 22s ease-in-out infinite;
+}
+
+.site-ambient__waves::after {
+    bottom: -24vw;
+    left: -18vw;
+    width: 54vw;
+    height: 54vw;
+    max-width: 640px;
+    max-height: 640px;
+    animation: ambientOrbitReverse 26s ease-in-out infinite;
+}
+
+.site-ambient__particles {
+    opacity: 0.72;
+}
+
+.ambient-particle {
+    position: absolute;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(221, 214, 254, 0.95), rgba(167, 139, 250, 0.28) 55%, transparent 72%);
+    box-shadow:
+        0 0 14px rgba(196, 181, 253, 0.22),
+        0 0 28px rgba(124, 58, 237, 0.12);
+    animation: ambientParticleFloat ease-in-out infinite;
+}
+
+.site-ambient__code {
+    opacity: 0.36;
+}
+
+.ambient-code-line {
+    position: absolute;
+    top: 110%;
+    color: rgba(221, 214, 254, 0.14);
+    font: 500 12px/1.6 "Consolas", "Courier New", monospace;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 12px rgba(167, 139, 250, 0.12);
+    transform: rotate(-90deg);
+    transform-origin: left top;
+    animation: ambientCodeDrift linear infinite;
+}
+
+.site-ambient__figures {
+    opacity: 0.5;
+}
+
+.ambient-figure {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    border: 1px solid rgba(196, 181, 253, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: 0 0 24px rgba(124, 58, 237, 0.08);
+    animation: ambientFigureFloat 18s ease-in-out infinite;
+}
+
+.ambient-figure.is-square {
+    border-radius: 18px;
+}
+
+.ambient-figure.is-diamond {
+    transform: rotate(45deg);
+    border-radius: 16px;
+}
+
+.ambient-figure.is-triangle {
+    width: 0;
+    height: 0;
+    border-left: 26px solid transparent;
+    border-right: 26px solid transparent;
+    border-bottom: 48px solid rgba(196, 181, 253, 0.12);
+    border-top: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.ambient-figure.is-ring {
+    border-radius: 50%;
+    background: transparent;
+}
+
+.motion-reveal {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    transition:
+        opacity 0.75s ease,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease;
+    will-change: opacity, transform;
+}
+
+.motion-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+@keyframes ambientGradientShift {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+        transform: translate3d(0, -18px, 0) scale(1.04);
+    }
+}
+
+@keyframes ambientOrbit {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(-26px, 22px, 0) scale(1.06);
+    }
+}
+
+@keyframes ambientOrbitReverse {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(30px, -18px, 0) scale(0.94);
+    }
+}
+
+@keyframes ambientCodeDrift {
+    0% {
+        transform: rotate(-90deg) translateX(0);
+        opacity: 0;
+    }
+    12% {
+        opacity: 1;
+    }
+    88% {
+        opacity: 1;
+    }
+    100% {
+        transform: rotate(-90deg) translateX(-132vh);
+        opacity: 0;
+    }
+}
+
+@keyframes ambientParticleFloat {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(0.92);
+        opacity: 0.28;
+    }
+    35% {
+        transform: translate3d(16px, -24px, 0) scale(1.04);
+        opacity: 0.7;
+    }
+    70% {
+        transform: translate3d(-10px, -42px, 0) scale(0.86);
+        opacity: 0.42;
+    }
+}
+
+@keyframes ambientFigureFloat {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(0, -22px, 0) rotate(8deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-ambient,
+    .circle,
+    .floating-shapes,
+    .motion-reveal {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .motion-reveal {
+        opacity: 1;
+        transform: none;
+    }
 }

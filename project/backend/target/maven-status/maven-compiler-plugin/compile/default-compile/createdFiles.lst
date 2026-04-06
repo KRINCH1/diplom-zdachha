@@ -12,11 +12,15 @@ com\itbook\config\WebConfig.class
 com\itbook\service\FriendService.class
 com\itbook\controller\ContentController.class
 com\itbook\repository\LessonRepository.class
+com\itbook\controller\CodePlaygroundController.class
 com\itbook\config\JwtAuthenticationFilter.class
 com\itbook\dto\AuthResponse.class
+com\itbook\dto\CodeLanguageDto.class
 com\itbook\controller\ReviewController.class
 com\itbook\dto\CourseChapterDto.class
+com\itbook\dto\CodeExecutionRequest.class
 com\itbook\controller\FriendController.class
+com\itbook\service\CodeExecutionService$ProcessResult.class
 com\itbook\util\JwtUtil.class
 com\itbook\model\FriendRequestStatus.class
 com\itbook\ItBookApplication.class
@@ -43,6 +47,7 @@ com\itbook\dto\CoursePageDto.class
 com\itbook\model\UserRole.class
 com\itbook\model\Lesson.class
 com\itbook\model\Review.class
+com\itbook\service\CodeExecutionService.class
 com\itbook\controller\HomeController.class
 com\itbook\model\Friend.class
 com\itbook\repository\CoursePageRepository.class
@@ -52,4 +57,6 @@ com\itbook\controller\UserController.class
 com\itbook\service\ReviewService.class
 com\itbook\model\CourseChapter.class
 com\itbook\service\ArticleService.class
+com\itbook\service\CodeExecutionService$LanguageSpec.class
+com\itbook\dto\CodeExecutionResponse.class
 com\itbook\controller\CourseBookController.class

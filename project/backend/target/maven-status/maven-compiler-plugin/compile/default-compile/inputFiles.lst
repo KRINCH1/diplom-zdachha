@@ -10,6 +10,7 @@ D:\book-diplom\project\backend\src\main\java\com\itbook\controller\CourseControl
 D:\book-diplom\project\backend\src\main\java\com\itbook\repository\CoursePageRepository.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\controller\ArticleController.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\repository\CourseChapterRepository.java
+D:\book-diplom\project\backend\src\main\java\com\itbook\dto\CodeLanguageDto.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\model\Course.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\model\FriendRequest.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\model\Friend.java
@@ -20,6 +21,7 @@ D:\book-diplom\project\backend\src\main\java\com\itbook\dto\RegisterRequest.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\controller\CourseBookController.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\controller\FriendController.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\ItBookApplication.java
+D:\book-diplom\project\backend\src\main\java\com\itbook\controller\CodePlaygroundController.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\repository\UserRepository.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\controller\ContentController.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\controller\HomeController.java
@@ -29,6 +31,7 @@ D:\book-diplom\project\backend\src\main\java\com\itbook\config\RestAuthenticatio
 D:\book-diplom\project\backend\src\main\java\com\itbook\model\CourseChapter.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\service\ContentService.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\model\UserRole.java
+D:\book-diplom\project\backend\src\main\java\com\itbook\dto\CodeExecutionResponse.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\model\CoursePage.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\config\DataInitializer.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\model\Lesson.java
@@ -48,6 +51,8 @@ D:\book-diplom\project\backend\src\main\java\com\itbook\model\Review.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\controller\AuthController.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\service\AuthService.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\service\CourseService.java
+D:\book-diplom\project\backend\src\main\java\com\itbook\service\CodeExecutionService.java
+D:\book-diplom\project\backend\src\main\java\com\itbook\dto\CodeExecutionRequest.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\repository\ArticleRepository.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\repository\FriendRepository.java
 D:\book-diplom\project\backend\src\main\java\com\itbook\service\LessonService.java

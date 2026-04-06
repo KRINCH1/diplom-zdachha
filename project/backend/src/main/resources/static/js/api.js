@@ -44,6 +44,10 @@ const api = {
         create(article) { return api.post('/api/articles', article); },
         update(id, article) { return api.put(`/api/articles/${id}`, article); },
         delete(id) { return api.delete(`/api/articles/${id}`); }
+    },
+    playground: {
+        getLanguages() { return api.get('/api/code-playground/languages'); },
+        execute(language, code) { return api.post('/api/code-playground/execute', { language, code }); }
     }
 };
 

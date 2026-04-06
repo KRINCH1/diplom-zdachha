@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Компилятор и задания - IT BOOK</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/playground-page.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div class="circle"></div>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <header>
+        <a href="index.html" class="logo">IT BOOK</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="articles.html">Материалы</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="login.html" id="navAuth">Войти</a></li>
+            </ul>
+            <div class="nav-line"></div>
+        </nav>
+    </header>
+
+    <main class="playground-page">
+        <section class="playground-hero">
+            <div class="playground-kicker"><i class='bx bx-terminal'></i> Live Compiler + Practice</div>
+            <div class="playground-hero-grid">
+                <div>
+                    <h1 class="playground-title">Свободный редактор и задания по разделам в одном экране</h1>
+                    <p class="playground-description">
+                        Учебник остаётся отдельной страницей для чтения и навигации, а практика вынесена сюда. Выбирайте
+                        направление с сайта, открывайте тему, загружайте задание в редактор и сразу проверяйте решение.
+                    </p>
+                    <div class="playground-badges">
+                        <div class="playground-badge">
+                            <div class="playground-badge-label">Формат</div>
+                            <div class="playground-badge-value">Свободный редактор + разделы</div>
+                        </div>
+                        <div class="playground-badge">
+                            <div class="playground-badge-label">Направления</div>
+                            <div class="playground-badge-value">Java, Python, Web, Data, DevOps</div>
+                        </div>
+                        <div class="playground-badge">
+                            <div class="playground-badge-label">Runtime</div>
+                            <div class="playground-badge-value" id="runtimeValue">Проверка...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="playground-feature-panel">
+                    <h2>Что внутри</h2>
+                    <div class="playground-feature-list">
+                        <div class="playground-feature-item">
+                            <i class='bx bx-book-open'></i>
+                            <div>
+                                <strong>Задания по разделам</strong>
+                                <span>Практика для каждого направления с сайта, кроме 1C.</span>
+                            </div>
+                        </div>
+                        <div class="playground-feature-item">
+                            <i class='bx bx-code-block'></i>
+                            <div>
+                                <strong>Свободный редактор</strong>
+                                <span>Выбор языка отдельно от темы задания, чтобы было удобно тренироваться.</span>
+                            </div>
+                        </div>
+                        <div class="playground-feature-item">
+                            <i class='bx bx-bolt-circle'></i>
+                            <div>
+                                <strong>Мгновенный результат</strong>
+                                <span>Вывод, диагностика и красивые статусы прямо рядом с редактором.</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="playground-layout">
+            <aside class="playground-panel">
+                <div class="playground-panel-head">
+                    <div>
+                        <h2>Направления</h2>
+                        <p>Все треки сайта, кроме 1C.</p>
+                    </div>
+                    <span class="playground-count-chip">5 треков</span>
+                </div>
+                <div id="playgroundTrackList" class="track-list"></div>
+            </aside>
+
+            <section class="playground-panel">
+                <div class="playground-panel-head">
+                    <div>
+                        <h2 id="taskPanelTitle">Практика</h2>
+                        <p id="taskPanelSubtitle">Выберите направление и раздел.</p>
+                    </div>
+                    <span class="playground-count-chip" id="sectionCountChip">0 тем</span>
+                </div>
+                <div id="playgroundSectionList" class="section-list"></div>
+                <div id="taskBody" class="task-body"></div>
+            </section>
+
+            <aside class="playground-panel console-panel">
+                <div class="playground-panel-head">
+                    <div>
+                        <h3>Console Output</h3>
+                        <p>Результат выполнения, ошибки и состояние рантайма.</p>
+                    </div>
+                    <span class="playground-count-chip" id="consoleTiming">0 ms</span>
+                </div>
+                <div class="console-body">
+                    <div id="consoleStatus" class="console-status">
+                        <div class="console-status-dot"></div>
+                        <div>
+                            <strong id="consoleStatusTitle">Среда подготавливается</strong>
+                            <span id="consoleStatusText">Сейчас проверим, какие рантаймы доступны на сервере.</span>
+                        </div>
+                    </div>
+
+                    <div class="console-terminal">
+                        <div class="console-terminal-head">
+                            <span id="consoleLabel">stdout / stderr</span>
+                            <span>IT BOOK playground</span>
+                        </div>
+                        <pre id="consoleOutput">$ Loading playground...</pre>
+                    </div>
+
+                    <div id="consoleNote" class="console-note">
+                        После загрузки страницы здесь появится подсказка о доступных рантаймах.
+                    </div>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/playground.js"></script>
+</body>
+</html>
