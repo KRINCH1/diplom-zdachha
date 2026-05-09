@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Page Capture</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 32px;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+        .capture-shell {
+            width: min(680px, 100%);
+        }
+        .hero-card {
+            background: radial-gradient(circle at top left, #5b21b6, #2e1065 58%, #1f0a46);
+            color: #fff;
+            border-radius: 28px;
+            padding: 40px;
+            box-shadow: 0 26px 70px rgba(76, 29, 149, 0.25);
+        }
+        .glowing-text {
+            margin: 0 0 14px;
+            font-size: 3rem;
+            line-height: 1;
+            font-weight: 800;
+        }
+        .subtitle {
+            margin: 0;
+            color: #ddd6fe;
+            font-size: 1.08rem;
+            line-height: 1.6;
+        }
+        .features {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 26px 0 30px;
+        }
+        .feature {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #f5f3ff;
+        }
+        .feature i {
+            font-size: 1.2rem;
+            color: #c4b5fd;
+        }
+        .explore-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 190px;
+            padding: 14px 20px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #7c3aed, #a78bfa);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="capture-shell">
+        <div class="hero-card">
+            <h2 id="text" class="glowing-text">IT BOOK</h2>
+            <p class="subtitle typing-effect">Ваш путь в мир информационных технологий</p>
+            <div class="features">
+                <div class="feature">
+                    <i class='bx bx-book-bookmark'></i>
+                    <span>Полезные гайды</span>
+                </div>
+                <div class="feature">
+                    <i class='bx bx-bulb'></i>
+                    <span>Практические советы</span>
+                </div>
+            </div>
+            <a href="#" class="explore-btn">Исследовать</a>
+        </div>
+    </div>
+</body>
+</html>

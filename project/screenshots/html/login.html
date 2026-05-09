@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Capture</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/login.css?v=3">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        html, body, body.auth-page {
+            background: #ffffff !important;
+            background-image: none !important;
+        }
+        body {
+            margin: 0;
+            padding: 16px;
+            background: #ffffff;
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .auth-panel {
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="auth-page">
+    <div class="auth-panel">
+        <div class="panel-orb"></div>
+        <div class="panel-header">
+            <h2>С возвращением</h2>
+            <p>Введите данные аккаунта, чтобы продолжить обучение.</p>
+        </div>
+
+        <form class="auth-form" id="loginForm">
+            <label class="field">
+                <span class="field-label">Email</span>
+                <input type="email" id="email" name="email" placeholder="example@mail.com">
+            </label>
+
+            <label class="field">
+                <span class="field-label">Пароль</span>
+                <input type="password" id="password" name="password" placeholder="Введите пароль">
+            </label>
+
+            <div class="auth-meta">
+                <label class="check-row">
+                    <input type="checkbox" id="remember">
+                    <span>Запомнить меня</span>
+                </label>
+                <a href="#" class="auth-link">Забыли пароль?</a>
+            </div>
+
+            <button type="submit" class="auth-btn" id="loginBtn">Войти</button>
+
+            <div class="auth-switch">
+                <span>Нет аккаунта?</span>
+                <a href="#">Зарегистрироваться</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

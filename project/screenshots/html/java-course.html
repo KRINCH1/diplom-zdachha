@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Course Capture</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 32px;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+        .capture-shell {
+            width: min(980px, 100%);
+        }
+        .course-card {
+            background: #ffffff;
+            border: 1px solid rgba(124, 58, 237, 0.15);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 22px 60px rgba(15, 23, 42, 0.08);
+        }
+        .course-intro {
+            background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+            border-radius: 20px;
+            padding: 22px 24px;
+            color: #4c1d95;
+            line-height: 1.7;
+        }
+        .course-features,
+        .course-program {
+            margin-top: 26px;
+        }
+        .course-features h2,
+        .course-program h2 {
+            margin: 0 0 16px;
+            color: #2e1065;
+            font-size: 1.6rem;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .feature-item,
+        .program-item {
+            background: #faf7ff;
+            border: 1px solid rgba(124, 58, 237, 0.14);
+            border-radius: 18px;
+            padding: 18px;
+        }
+        .feature-item i {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #ede9fe;
+            color: #7c3aed;
+            font-size: 1.4rem;
+        }
+        .feature-item h3,
+        .program-item h3 {
+            margin: 14px 0 8px;
+            color: #2e1065;
+        }
+        .feature-item p,
+        .program-item li {
+            color: #5b5571;
+            line-height: 1.6;
+        }
+        .program-item ul {
+            margin: 12px 0 0 20px;
+            padding: 0;
+        }
+        @media (max-width: 900px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="capture-shell">
+        <main class="course-card">
+            <section class="course-intro">
+                <p>Java - это мощный объектно-ориентированный язык программирования, который позволяет создавать надежные и масштабируемые приложения.</p>
+            </section>
+
+            <section class="course-features">
+                <h2>Что вы изучите</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class='bx bx-code-block'></i>
+                        <h3>Основы Java</h3>
+                        <p>Синтаксис, типы данных, операторы</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class='bx bx-data'></i>
+                        <h3>ООП</h3>
+                        <p>Классы, объекты, наследование</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class='bx bx-collection'></i>
+                        <h3>Коллекции</h3>
+                        <p>List, Set, Map, Stream API</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class='bx bx-server'></i>
+                        <h3>Spring Framework</h3>
+                        <p>Spring Boot, Spring MVC, Spring Data</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="course-program">
+                <h2>Программа курса</h2>
+                <div class="program-items">
+                    <div class="program-item">
+                        <h3>Модуль 1: Основы Java</h3>
+                        <ul>
+                            <li>Установка JDK и среды разработки</li>
+                            <li>Переменные и типы данных</li>
+                            <li>Операторы и управляющие конструкции</li>
+                            <li>Массивы и строки</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

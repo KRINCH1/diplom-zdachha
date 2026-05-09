@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture Diagram</title>
+  <style>
+    body {
+      margin: 0;
+      background: #ffffff;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    svg text {
+      fill: #1f2937;
+      font-size: 15px;
+    }
+    .small { font-size: 13px; }
+    .box {
+      fill: #f8fafc;
+      stroke: #111827;
+      stroke-width: 1.2;
+      rx: 8;
+      ry: 8;
+    }
+    .backend {
+      fill: #fff6cc;
+      stroke: #c7b86a;
+      stroke-width: 1.2;
+    }
+    .note {
+      fill: #ffffff;
+      stroke: none;
+    }
+    .arrow {
+      stroke: #374151;
+      stroke-width: 1.4;
+      fill: none;
+      marker-end: url(#arrow);
+    }
+    .line {
+      stroke: #6b7280;
+      stroke-width: 1.2;
+      fill: none;
+    }
+  </style>
+</head>
+<body>
+<svg width="1280" height="1280" viewBox="0 0 1280 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#374151"/>
+    </marker>
+  </defs>
+
+  <rect x="430" y="16" width="420" height="1120" class="backend"/>
+
+  <rect x="555" y="8" width="190" height="92" class="box"/>
+  <text x="650" y="40" text-anchor="middle">Пользователь</text>
+  <text x="650" y="72" text-anchor="middle">Браузер</text>
+
+  <rect x="535" y="116" width="230" height="94" class="box"/>
+  <text x="650" y="148" text-anchor="middle">Frontend UI</text>
+  <text x="650" y="178" text-anchor="middle">HTML + CSS +</text>
+  <text x="650" y="206" text-anchor="middle">JavaScript</text>
+
+  <path d="M650 100 L650 116" class="arrow"/>
+
+  <rect x="455" y="214" width="155" height="48" class="note"/>
+  <text x="532" y="235" class="small" text-anchor="middle">GET HTML / CSS / JS</text>
+
+  <rect x="700" y="214" width="175" height="62" class="note"/>
+  <text x="787" y="235" class="small" text-anchor="middle">REST /api/*</text>
+  <text x="787" y="255" class="small" text-anchor="middle">+ Bearer token</text>
+
+  <rect x="448" y="328" width="235" height="156" class="box"/>
+  <text x="566" y="385" text-anchor="middle">Web Layer</text>
+  <text x="566" y="420" text-anchor="middle">Static Resources</text>
+  <text x="566" y="455" text-anchor="middle">+ Controllers</text>
+
+  <rect x="785" y="296" width="235" height="255" class="box"/>
+  <text x="903" y="332" text-anchor="middle">REST API</text>
+  <text x="903" y="366" text-anchor="middle">Auth, Courses,</text>
+  <text x="903" y="398" text-anchor="middle">Articles, Friends,</text>
+  <text x="903" y="430" text-anchor="middle">Course Book,</text>
+  <text x="903" y="462" text-anchor="middle">Reviews,</text>
+  <text x="903" y="494" text-anchor="middle">Playground</text>
+
+  <rect x="960" y="120" width="235" height="92" class="box"/>
+  <text x="1078" y="154" text-anchor="middle">Swagger /</text>
+  <text x="1078" y="186" text-anchor="middle">OpenAPI</text>
+
+  <rect x="785" y="566" width="235" height="126" class="box"/>
+  <text x="903" y="603" text-anchor="middle">Security Layer</text>
+  <text x="903" y="640" text-anchor="middle">Spring Security +</text>
+  <text x="903" y="676" text-anchor="middle">JWT Filter</text>
+
+  <rect x="785" y="738" width="245" height="266" class="box"/>
+  <text x="908" y="778" text-anchor="middle">Service Layer</text>
+  <text x="908" y="816" text-anchor="middle">AuthService,</text>
+  <text x="908" y="850" text-anchor="middle">CourseService,</text>
+  <text x="908" y="884" text-anchor="middle">ArticleService,</text>
+  <text x="908" y="918" text-anchor="middle">FriendService,</text>
+  <text x="908" y="952" text-anchor="middle">CourseBookService,</text>
+  <text x="908" y="986" text-anchor="middle">ReviewService</text>
+
+  <rect x="1042" y="804" width="178" height="114" class="box"/>
+  <text x="1131" y="842" text-anchor="middle">Bootstrap Layer</text>
+  <text x="1131" y="878" text-anchor="middle">DataInitializer</text>
+
+  <rect x="835" y="1042" width="260" height="128" class="box"/>
+  <text x="965" y="1080" text-anchor="middle">Repository Layer</text>
+  <text x="965" y="1118" text-anchor="middle">Spring Data JPA</text>
+  <text x="965" y="1154" text-anchor="middle">Repositories</text>
+
+  <rect x="180" y="1034" width="210" height="138" class="box"/>
+  <text x="285" y="1072" text-anchor="middle">Ресурсы схемы БД</text>
+  <text x="285" y="1114" text-anchor="middle">db/changelog</text>
+  <text x="285" y="1150" text-anchor="middle">db/migration</text>
+
+  <rect x="6" y="1038" width="130" height="72" class="box"/>
+  <text x="71" y="1082" text-anchor="middle">H2 Console</text>
+
+  <ellipse cx="285" cy="1234" rx="82" ry="34" fill="#ffffff" stroke="#111827" stroke-width="1.2"/>
+  <text x="285" y="1242" text-anchor="middle">H2 Database</text>
+
+  <path d="M535 210 L566 328" class="arrow"/>
+  <path d="M765 210 L785 296" class="arrow"/>
+  <path d="M1078 212 L1078 296 L1020 328" class="line"/>
+  <path d="M902 551 L902 566" class="arrow"/>
+  <path d="M902 692 L902 738" class="arrow"/>
+  <path d="M930 1004 L965 1042" class="arrow"/>
+  <path d="M1131 918 L1131 1012 L1038 1088" class="arrow"/>
+  <path d="M965 1170 L965 1215 L367 1234" class="arrow"/>
+  <path d="M285 1172 L285 1200" class="line" stroke-dasharray="4 4"/>
+  <path d="M71 1110 L71 1180 L203 1230" class="line"/>
+</svg>
+</body>
+</html>

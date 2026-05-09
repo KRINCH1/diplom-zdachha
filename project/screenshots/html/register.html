@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Capture</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/login.css?v=3">
+    <link rel="stylesheet" href="../../css/register.css?v=3">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        html, body, body.auth-page, body.auth-page.auth-register-page {
+            background: #ffffff !important;
+            background-image: none !important;
+        }
+        body {
+            margin: 0;
+            padding: 16px;
+            background: #ffffff;
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .register-panel {
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="auth-page auth-register-page">
+    <div class="auth-panel register-panel">
+        <div class="panel-orb"></div>
+        <div class="panel-header">
+            <h2>Регистрация</h2>
+            <p>Заполните форму и сразу получите доступ к платформе.</p>
+        </div>
+
+        <form class="auth-form register-form" id="registerForm">
+            <label class="field">
+                <span class="field-label">Имя и фамилия</span>
+                <input type="text" id="fullName" name="fullName" placeholder="Например, Александр Иванов">
+            </label>
+
+            <label class="field">
+                <span class="field-label">Email</span>
+                <input type="email" id="regEmail" name="email" placeholder="example@mail.com">
+            </label>
+
+            <label class="field">
+                <span class="field-label">Телефон</span>
+                <input type="text" id="phoneNumber" name="phoneNumber" placeholder="Необязательно">
+            </label>
+
+            <div class="field-grid">
+                <label class="field">
+                    <span class="field-label">Пароль</span>
+                    <input type="password" id="regPassword" name="password" placeholder="Минимум 6 символов">
+                </label>
+
+                <label class="field">
+                    <span class="field-label">Подтвердите пароль</span>
+                    <input type="password" id="confirmPassword" placeholder="Повторите пароль">
+                </label>
+            </div>
+
+            <label class="check-row terms-row">
+                <input type="checkbox" id="terms">
+                <span>Я согласен с условиями использования</span>
+            </label>
+
+            <button type="submit" class="auth-btn" id="regBtn">Зарегистрироваться</button>
+
+            <div class="auth-switch">
+                <span>Уже есть аккаунт?</span>
+                <a href="#">Войти</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
