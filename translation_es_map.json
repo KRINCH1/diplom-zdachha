@@ -1,0 +1,576 @@
+{
+  "generatedAt": "2026-05-14T20:49:21.573Z",
+  "sourcePath": "D:\\book-diplom\\diplom_es_source_paragraphs.tsv",
+  "outputLanguage": "es",
+  "translatedParagraphs": 142,
+  "translations": [
+    {
+      "idx": 2,
+      "translated": "Ministerio de Ciencias y Educación Superior de la Federación Rusa"
+    },
+    {
+      "idx": 3,
+      "translated": "INSTITUCIÓN EDUCATIVA PRESUPUESTARIA ESTATAL FEDERAL DE EDUCACIÓN SUPERIOR \"UNIVERSIDAD TÉCNICA ESTATAL DON\""
+    },
+    {
+      "idx": 4,
+      "translated": "(DGTU)"
+    },
+    {
+      "idx": 5,
+      "translated": "Facultad de Tecnología de la Aviación"
+    },
+    {
+      "idx": 9,
+      "translated": "Director"
+    },
+    {
+      "idx": 10,
+      "translated": "Facultad de Tecnología de la Aviación"
+    },
+    {
+      "idx": 13,
+      "translated": "V.A. Zibrov"
+    },
+    {
+      "idx": 15,
+      "translated": "firma"
+    },
+    {
+      "idx": 18,
+      "translated": "\"___\" ________________ 2026"
+    },
+    {
+      "idx": 30,
+      "translated": "PROYECTO DE DIPLOMA"
+    },
+    {
+      "idx": 33,
+      "translated": "Tema: \"Desarrollo de una plataforma corporativa para el intercambio de conocimientos para TaxcomLLC en Rostov-on-Don\""
+    },
+    {
+      "idx": 36,
+      "translated": "Especialidad 09.02.07 Sistemas de Información y Programación"
+    },
+    {
+      "idx": 38,
+      "translated": "Designación DP 09.02.07.930000.000 Grupo ISP11-kh31"
+    },
+    {
+      "idx": 42,
+      "translated": "Estudiante ______________________ D. A. Tikhonov"
+    },
+    {
+      "idx": 43,
+      "translated": "firma, fecha"
+    },
+    {
+      "idx": 45,
+      "translated": "Jefe del ______________________ profesor de DP M.S. Fuduley"
+    },
+    {
+      "idx": 46,
+      "translated": "firma, fecha"
+    },
+    {
+      "idx": 49,
+      "translated": "Control de cumplimiento del Director _____________________ Adjunto S.E. Marchenko"
+    },
+    {
+      "idx": 50,
+      "translated": "firma, fecha"
+    },
+    {
+      "idx": 60,
+      "translated": "Rostov del Don"
+    },
+    {
+      "idx": 63,
+      "translated": "MINISTERIO DE CIENCIA Y EDUCACIÓN SUPERIOR DE LA FEDERACIÓN DE RUSIA"
+    },
+    {
+      "idx": 64,
+      "translated": "INSTITUCIÓN EDUCATIVA PRESUPUESTARIA ESTATAL FEDERAL DE EDUCACIÓN SUPERIOR \"UNIVERSIDAD TÉCNICA ESTATAL DON\""
+    },
+    {
+      "idx": 65,
+      "translated": "(DGTU)"
+    },
+    {
+      "idx": 66,
+      "translated": "Facultad de Tecnología de la Aviación"
+    },
+    {
+      "idx": 71,
+      "translated": "Director"
+    },
+    {
+      "idx": 72,
+      "translated": "Facultad de Tecnología de la Aviación"
+    },
+    {
+      "idx": 75,
+      "translated": "V.A. Zibrov"
+    },
+    {
+      "idx": 77,
+      "translated": "firma"
+    },
+    {
+      "idx": 80,
+      "translated": "\"___\" ________________ 2026"
+    },
+    {
+      "idx": 91,
+      "translated": "TAREA"
+    },
+    {
+      "idx": 92,
+      "translated": "para la implementación del proyecto de diploma"
+    },
+    {
+      "idx": 94,
+      "translated": "Tema: \"Desarrollo de una plataforma corporativa para el intercambio de conocimientos para TaxcomLLC en Rostov-on-Don\""
+    },
+    {
+      "idx": 98,
+      "translated": "Estudiante Tikhonov Dmitry Andreevich"
+    },
+    {
+      "idx": 100,
+      "translated": "Designación DP 09.02.07.930000.000 Grupo ISP11-Kh31"
+    },
+    {
+      "idx": 103,
+      "translated": "El tema fue aprobado por orden de la DGTU de fecha 07 de mayo de 2026. Nº 2645-ЛС-О"
+    },
+    {
+      "idx": 104,
+      "translated": "La fecha límite para la presentación de la tesis para la defensa es el 09 de junio de 2025."
+    },
+    {
+      "idx": 105,
+      "translated": "Datos iniciales para la implementación del proyecto de diploma:"
+    },
+    {
+      "idx": 106,
+      "translated": "Entorno de desarrollo: Visual Studio Code."
+    },
+    {
+      "idx": 107,
+      "translated": "Arquitectura del sistema: cliente-servidor."
+    },
+    {
+      "idx": 108,
+      "translated": "Funciones principales: compra de bienes y servicios digitales."
+    },
+    {
+      "idx": 109,
+      "translated": "Sistema operativo base del servidor: versión con licencia de Windows 11."
+    },
+    {
+      "idx": 110,
+      "translated": "Sistema operativo básico para el lado del cliente: versión con licencia de Window 2000 y superior."
+    },
+    {
+      "idx": 111,
+      "translated": "Medios de protección de la información contra el acceso no autorizado: clase \"3A\", medios de protección contra virus informáticos."
+    },
+    {
+      "idx": 112,
+      "translated": "Configuración mínima de hardware: procesador: 2 núcleos, desde 2,0 GHz; RAM: desde 4 GB; tarjeta de vídeo con soporte WebGL 2.0."
+    },
+    {
+      "idx": 115,
+      "translated": "Contenido del proyecto de tesis"
+    },
+    {
+      "idx": 117,
+      "translated": "Introducción:"
+    },
+    {
+      "idx": 118,
+      "translated": "En la introducción, es necesario: indicar la relevancia del tema elegido, el propósito y los objetivos de la tesis, la importancia teórica y práctica del trabajo, la estructura del trabajo."
+    },
+    {
+      "idx": 119,
+      "translated": "Nombre y contenido de las secciones:"
+    },
+    {
+      "idx": 121,
+      "translated": "1 Análisis de dominio"
+    },
+    {
+      "idx": 123,
+      "translated": "1.1 Descripción general del área temática"
+    },
+    {
+      "idx": 124,
+      "translated": "1.2 Requisitos del producto de software"
+    },
+    {
+      "idx": 125,
+      "translated": "1.3 Metas y objetivos del proyecto"
+    },
+    {
+      "idx": 126,
+      "translated": "1.4 Relevancia del área temática seleccionada"
+    },
+    {
+      "idx": 129,
+      "translated": "2 Diseño de arquitectura de productos de software"
+    },
+    {
+      "idx": 130,
+      "translated": "2.1 Plataformas web educativas como clase de sistemas de información"
+    },
+    {
+      "idx": 131,
+      "translated": "2.2 Selección de plantillas arquitectónicas"
+    },
+    {
+      "idx": 132,
+      "translated": "2.3 Modelo de usuario y seguridad de acceso"
+    },
+    {
+      "idx": 133,
+      "translated": "2.4 Diseño de API REST y estructuras de datos"
+    },
+    {
+      "idx": 134,
+      "translated": "2.5 Diseño de interfaz de usuario"
+    },
+    {
+      "idx": 136,
+      "translated": "3 Desarrollo de productos de software"
+    },
+    {
+      "idx": 137,
+      "translated": "3.1 Implementación de la lógica empresarial"
+    },
+    {
+      "idx": 138,
+      "translated": "3.2 Implementación de la parte del cliente"
+    },
+    {
+      "idx": 139,
+      "translated": "3.3 Organización del almacenamiento y la migración de datos"
+    },
+    {
+      "idx": 140,
+      "translated": "3.4 Pruebas, protección y control de calidad"
+    },
+    {
+      "idx": 141,
+      "translated": "3.5 Despliegue y mantenimiento"
+    },
+    {
+      "idx": 143,
+      "translated": "4 Caso de negocio del proyecto"
+    },
+    {
+      "idx": 144,
+      "translated": "5 Seguridad y respeto al medio ambiente del proyecto"
+    },
+    {
+      "idx": 146,
+      "translated": "La conclusión debe contener conclusiones breves, una evaluación de las ventajas de las soluciones propuestas."
+    },
+    {
+      "idx": 147,
+      "translated": "Lista de recursos de información utilizados"
+    },
+    {
+      "idx": 149,
+      "translated": "Adjunto:"
+    },
+    {
+      "idx": 150,
+      "translated": "1. Listado de códigos de programa"
+    },
+    {
+      "idx": 152,
+      "translated": "Lista de figuras e ilustraciones:"
+    },
+    {
+      "idx": 153,
+      "translated": "1. Presentación (16 hojas)."
+    },
+    {
+      "idx": 155,
+      "translated": "Jefe del ____________________________ profesor de DR M.S. Fuduley"
+    },
+    {
+      "idx": 156,
+      "translated": "(firma, fecha)"
+    },
+    {
+      "idx": 158,
+      "translated": "La tarea fue aceptada para su ejecución por el _______________________________ fiscal Tikhonov"
+    },
+    {
+      "idx": 159,
+      "translated": "(firma, fecha)"
+    },
+    {
+      "idx": 160,
+      "translated": "Resumen"
+    },
+    {
+      "idx": 163,
+      "translated": "El proyecto del diploma está dedicado a la creación de una plataforma web educativa IT BOOK, diseñada para estudiar la programación, la colocación de materiales educativos, la interacción del usuario y el acceso conveniente a los contenidos temáticos. La relevancia del tema se asocia con un aumento constante de la demanda de servicios digitales, que combinan las funciones de un recurso de información, un catálogo de capacitación, una cuenta personal y un entorno para la comunicación."
+    },
+    {
+      "idx": 164,
+      "translated": "En el transcurso del trabajo, se estudió el área temática, se formaron requisitos funcionales, técnicos y de usuario para el sistema, se seleccionó el enfoque arquitectónico y se determinó el stack tecnológico. La parte del servidor se basa en Java 17, Spring Boot, Spring Security, Spring Data JPA, Liquibase y H2 Database. La parte cliente se implementa utilizando HTML, CSS y JavaScript. La plataforma proporciona registro y autorización de usuarios, autenticación JWT, acceso a modelos de roles, catálogo de cursos, publicación de materiales de usuario, perfil de usuario, sistema de solicitud de amigos y amigos, documentación y herramientas de la API implementación local."
+    },
+    {
+      "idx": 165,
+      "translated": "La importancia práctica del trabajo radica en el hecho de que su resultado es un producto de software completo que se puede utilizar como sistema educativo y de demostración, como base para el desarrollo posterior de la plataforma educativa y como ejemplo construir una aplicación web cliente-servidor moderna."
+    },
+    {
+      "idx": 167,
+      "translated": "Resumen"
+    },
+    {
+      "idx": 170,
+      "translated": "El proyecto del diploma se centra en el desarrollo de la plataforma web educativa del LIBRO de TI destinada a aprender programación, publicar materiales de estudio, apoyar la interacción del usuario y proporcionar un acceso conveniente al contenido de TI estructurado. La relevancia del tema se explica por la creciente demanda de servicios de aprendizaje digital que combinan los roles de un portal de información, un catálogo de cursos, una cuenta personal y un entorno de comunicación."
+    },
+    {
+      "idx": 171,
+      "translated": "Durante el proyecto, se examinó el área temática, se definieron los requisitos funcionales y técnicos y se seleccionó la arquitectura y la pila de tecnología. El lado del servidor se implementa con Java 17, Spring Boot, Spring Security, Spring Data JPA, Liquibase y H2 Database. El lado del cliente está construido con HTML, CSS y JavaScript. La plataforma admite el registro y el inicio de sesión, la autenticación basada en JWT, el control de acceso basado en roles, un catálogo de cursos, la publicación de materiales de usuario, un perfil personal, un sistema de solicitud de amistad, la documentación de la API y las herramientas de implementación local."
+    },
+    {
+      "idx": 172,
+      "translated": "El valor práctico del proyecto radica en el hecho de que el producto de software resultante se puede utilizar como un sistema de demostración educativo, como base para el desarrollo posterior de una plataforma de aprendizaje en línea y como un ejemplo de construcción de una web cliente-servidor moderna. aplicación."
+    },
+    {
+      "idx": 175,
+      "translated": "Contenido"
+    },
+    {
+      "idx": 178,
+      "translated": "Introducción 6"
+    },
+    {
+      "idx": 179,
+      "translated": "1 Análisis del área temática 8"
+    },
+    {
+      "idx": 180,
+      "translated": "1.1 Descripción general del área temática 8"
+    },
+    {
+      "idx": 181,
+      "translated": "1.2 Requisitos del producto de software 9"
+    },
+    {
+      "idx": 182,
+      "translated": "1.3 Metas y objetivos del proyecto 11"
+    },
+    {
+      "idx": 183,
+      "translated": "1.4 Relevancia del área temática seleccionada 13"
+    },
+    {
+      "idx": 184,
+      "translated": "2 Diseño de arquitectura de productos de software 14"
+    },
+    {
+      "idx": 185,
+      "translated": "2.1 Las plataformas web educativas como clase de sistemas de información 14"
+    },
+    {
+      "idx": 186,
+      "translated": "2.2 Selección de plantillas arquitectónicas 15"
+    },
+    {
+      "idx": 187,
+      "translated": "2.3 Modelo de usuario y seguridad de acceso 17"
+    },
+    {
+      "idx": 188,
+      "translated": "2.4 Diseño de API REST y estructuras de datos 18"
+    },
+    {
+      "idx": 189,
+      "translated": "2.5 Diseño de interfaz de usuario 19"
+    },
+    {
+      "idx": 190,
+      "translated": "3 Desarrollo de software 23"
+    },
+    {
+      "idx": 191,
+      "translated": "3.1 Implementación de la lógica de negocios 23"
+    },
+    {
+      "idx": 192,
+      "translated": "3.2 Implementación de la Parte 24 del Cliente"
+    },
+    {
+      "idx": 193,
+      "translated": "3.3 Organización del almacenamiento y la migración de datos 26"
+    },
+    {
+      "idx": 194,
+      "translated": "3.4 Pruebas, protección y control de calidad 27"
+    },
+    {
+      "idx": 195,
+      "translated": "3.5 Despliegue y mantenimiento 28"
+    },
+    {
+      "idx": 196,
+      "translated": "4 Caso de negocio del proyecto 30"
+    },
+    {
+      "idx": 197,
+      "translated": "4.1 Cálculo del coste del trabajo relacionado con el desarrollo de un producto de software 30"
+    },
+    {
+      "idx": 198,
+      "translated": "4.2 Cálculo del coste de propiedad de un producto de software 35"
+    },
+    {
+      "idx": 199,
+      "translated": "4.3 Estimación de costes del proyecto 37"
+    },
+    {
+      "idx": 200,
+      "translated": "5 Seguridad y respeto al medio ambiente del proyecto 38"
+    },
+    {
+      "idx": 201,
+      "translated": "Conclusión 41"
+    },
+    {
+      "idx": 202,
+      "translated": "Lista de recursos de información utilizados 43"
+    },
+    {
+      "idx": 203,
+      "translated": "Apéndice A 44"
+    },
+    {
+      "idx": 205,
+      "translated": "Introducción"
+    },
+    {
+      "idx": 208,
+      "translated": "Las tecnologías digitales han entrado firmemente en el campo de la educación y han cambiado significativamente las formas de transferir conocimientos, organizar el proceso educativo y apoyar el trabajo independiente. Si antes las principales fuentes eran las clases presenciales y los materiales impresos, hoy los usuarios esperan un acceso constante, presentación visual, interactividad y la capacidad de acceder a los contenidos en un momento conveniente desde los sistemas educativos. Esto es especialmente importante en el estudio de la programación, donde, además de la teoría, se necesitan ejemplos prácticos, un dominio constante de los temas y la capacidad de volver repetidamente a secciones complejas."
+    },
+    {
+      "idx": 209,
+      "translated": "Por lo tanto, el papel de las plataformas web especializadas está creciendo, que no se limitan al simple almacenamiento de materiales, sino que admiten un escenario de capacitación de usuarios completo. Dicho sistema debe proporcionar acceso a cursos, lecciones y artículos, proporcionar registro y autorización, derechos de usuario separados, apoyar el trabajo con el perfil y crear una navegación clara. Al mismo tiempo, el producto de software no solo debe ser funcional, sino también seguro, escalable y conveniente para su posterior mantenimiento."
+    },
+    {
+      "idx": 210,
+      "translated": "El proyecto IT BOOK está creado específicamente para resolver este problema. Es una plataforma web educativa que combina un catálogo de materiales temáticos, secciones de formación sobre programación, publicación de artículos de usuario, una cuenta personal y funciones sociales. El sistema está dirigido a usuarios que estudian programación de forma independiente o como parte del proceso educativo, y se implementa como una aplicación cliente-servidor moderna."
+    },
+    {
+      "idx": 211,
+      "translated": "El objeto del estudio es el proceso de creación de una plataforma web educativa. El tema del estudio son los métodos de diseño de sistemas de información cliente-servidor, los mecanismos de acceso seguro, los principios de construcción de una API REST, los métodos de almacenamiento de datos de capacitación y los enfoques para desarrollar una interfaz de usuario fácil de usar."
+    },
+    {
+      "idx": 212,
+      "translated": "El propósito del proyecto diploma es desarrollar una plataforma web funcional IT BOOK, que proporcione acceso a materiales de formación sobre programación, la publicación de contenidos propios y la ejecución de escenarios básicos de usuario dentro de un único sistema existente"
+    },
+    {
+      "idx": 213,
+      "translated": "Para lograr este objetivo, es necesario resolver las siguientes tareas:"
+    },
+    {
+      "idx": 214,
+      "translated": "analizar el área temática de las plataformas web educativas;"
+    },
+    {
+      "idx": 215,
+      "translated": "desarrollar requisitos funcionales, técnicos y de usuario para el sistema;"
+    },
+    {
+      "idx": 216,
+      "translated": "elegir un enfoque arquitectónico y determinar la estructura de interacción entre las partes cliente y servidor;"
+    },
+    {
+      "idx": 217,
+      "translated": "diseñar el modelo de datos y las principales entidades del área temática;"
+    },
+    {
+      "idx": 218,
+      "translated": "implementar la parte del servidor de la aplicación en Java y Spring Boot;"
+    },
+    {
+      "idx": 219,
+      "translated": "implementar la interfaz web de la plataforma utilizando HTML, CSS y JavaScript;"
+    },
+    {
+      "idx": 220,
+      "translated": "garantizar el registro, la autorización y el acceso seguro a transacciones seguras;"
+    },
+    {
+      "idx": 221,
+      "translated": "implementar las características clave del proyecto: catálogo de cursos, perfil, artículos, amigos y solicitudes de amistad;"
+    },
+    {
+      "idx": 222,
+      "translated": "probar y evaluar la aplicabilidad práctica de la solución."
+    },
+    {
+      "idx": 223,
+      "translated": "La importancia práctica del trabajo es que el producto de software desarrollado se puede utilizar como un sistema educativo y de demostración, como base para el desarrollo de una plataforma educativa completa y como un ejemplo de implementación arquitectónica moderna aplicaciones web."
+    },
+    {
+      "idx": 225,
+      "translated": "Análisis del área temática"
+    },
+    {
+      "idx": 228,
+      "translated": "Descripción general del área temática"
+    },
+    {
+      "idx": 231,
+      "translated": "Las plataformas web educativas ocupan un lugar destacado en el entorno digital actual. Se utilizan en escuelas, colegios, universidades, proyectos educativos privados, formación corporativa y autoeducación de los usuarios. En general, una plataforma de este tipo es un sistema de información que proporciona al usuario acceso estructurado a contenidos educativos, herramientas de navegación, elementos de interacción con el sistema y, si es necesario, herramientas de comunicación."
+    },
+    {
+      "idx": 232,
+      "translated": "Los servicios de aprendizaje de programación ocupan un lugar especial entre las plataformas educativas. En la formación en TI, la teoría del texto por sí sola no es suficiente para el usuario: necesita una estructura clara de temas, una secuencia de estudio, una transición rápida entre secciones, ejemplos, una orientación práctica y la capacidad de volver a los materiales individuales a lo largo del tiempo. Además, los usuarios modernos no solo quieren consumir contenido ya hecho, sino también participar en la vida de la comunidad: publicar sus propios materiales, compartir experiencias e interactuar con otros participantes."
+    },
+    {
+      "idx": 233,
+      "translated": "En la práctica, existen varios enfoques típicos para crear dichos sistemas:"
+    },
+    {
+      "idx": 234,
+      "translated": "sitios informativos con un conjunto de materiales estáticos;"
+    },
+    {
+      "idx": 235,
+      "translated": "catálogos de cursos en línea con diferenciación de roles y gestión de usuarios;"
+    },
+    {
+      "idx": 236,
+      "translated": "plataformas socioeducativas que combinan el aprendizaje y la actividad del usuario."
+    },
+    {
+      "idx": 237,
+      "translated": "La primera opción es conveniente debido a la facilidad de implementación, pero se enfrenta rápidamente a limitaciones en la escalabilidad y la gestión de datos. El segundo enfoque resuelve mejor el problema del aprendizaje estructurado, pero a menudo es demasiado formalizado y no lo suficientemente flexible para el desarrollo de la comunidad. La tercera opción parece la más prometedora, ya que combina componentes educativos y sociales, pero requiere una arquitectura más reflexiva, una mayor atención a la seguridad de los datos y la correcta delimitación de los derechos de acceso."
+    },
+    {
+      "idx": 238,
+      "translated": "La plataforma IT BOOK pertenece al tercer tipo de sistemas. Combina un directorio de áreas de formación, cursos con una estructura interna de capítulos y páginas, publicación de materiales de usuario, un sistema de registro e inicio de sesión, el perfil personal de un usuario, así como funciones sociales. Gracias a este conjunto de características, el proyecto no es solo un sitio con materiales teóricos, sino un sistema web educativo completo con lógica expandible."
+    },
+    {
+      "idx": 239,
+      "translated": "El área temática del proyecto incluye varios grupos de entidades: usuarios, contenidos educativos, conexiones sociales, así como mecanismos de infraestructura para la seguridad y el almacenamiento de datos. El análisis muestra que para un sistema de este tipo, una estructura de datos clara, registro y autorización seguros, separación de roles de usuario, soporte para varios tipos de contenido, navegación conveniente entre secciones relacionadas y facilidad para seguir blindada) 416"
+    },
+    {
+      "idx": 240,
+      "translated": "Por lo tanto, el desarrollo de la plataforma IT BOOK es una tarea razonable y prácticamente significativa."
+    },
+    {
+      "idx": 243,
+      "translated": "Requisitos del producto de software"
+    }
+  ]
+}
